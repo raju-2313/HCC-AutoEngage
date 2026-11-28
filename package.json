@@ -12,7 +12,10 @@
     "pm2:restart": "pm2 restart ecosystem.config.cjs",
     "pm2:logs": "pm2 logs hcc-autoengage",
     "deploy-commands": "node src/scripts/deployCommands.js",
-    "lint": "node --check src/index.js"
+    "lint": "node scripts/check-syntax.mjs",
+    "test": "node --import ./scripts/test-env.mjs --test",
+    "test:watch": "node --import ./scripts/test-env.mjs --test --watch",
+    "verify": "npm run lint && npm test"
   },
   "engines": {
     "node": ">=20.0.0"

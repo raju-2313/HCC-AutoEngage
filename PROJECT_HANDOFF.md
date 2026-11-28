@@ -1,7 +1,8 @@
 # HCC-AutoEngage: Project Handoff & Architecture Guide
 
-> **Document Version:** 3.0.0 (Phase 2 Git & GitHub Sprint Staged for Launch)  
+> **Document Version:** 3.1.0 (Phase 2 Git & GitHub Sprint Staged for Launch)  
 > **Status:** All Automated Schedulers & Sprints ACTIVE (`AUTOMATION_SUSPENDED = false`)  
+> **Verification:** `npm run verify` — repository-wide syntax check + 40 unit tests, green in CI  
 > **Sprint Launch Date:** Monday, November 30, 2026 at 09:00 AM IST  
 > **Maintainer:** `raju-2313` (`kumbharraju784@gmail.com`)  
 > **Repository:** `https://github.com/raju-2313/HCC-AutoEngage.git`  
@@ -89,14 +90,16 @@ During Phase 1 sprint testing, four primary system and operational errors were u
 
 ---
 
-## 5. Automation Suspension Policy (From Nov 16 Onward)
+## 5. Automation Control (Phase 2 Active)
 
-To prevent any unexpected automated posts or database modifications:
+The suspension used during the Nov 16 – Nov 29 standby window has been lifted. Current state:
 
-1. **`AUTOMATION_SUSPENDED = true`** in `src/services/automation/scheduler.js`.
-2. **`initScheduler()`** logs suspension notice and returns immediately (0 crons active).
-3. **`reconcileMissedJobsOnStartup()`** is bypassed on all container boots.
-4. **All community announcements and leaderboards** are strictly manually controlled via `/admin announce leaderboard` and `/admin announce weekly`.
+1. **`AUTOMATION_SUSPENDED = false`** in `src/services/automation/scheduler.js`.
+2. **`initScheduler()`** registers all recurring jobs (morning card, evening quiz, auto-close, streak maintenance, monthly crowning, keep-alive, weekly sticker/emoji discovery).
+3. **`reconcileMissedJobsOnStartup()`** runs on every container boot, recovering a quiz missed during downtime.
+4. **Weekly leaderboard broadcasts** remain manually triggered via `/admin announce leaderboard` and `/admin announce weekly` (the weekly cron is intentionally commented out).
+
+**To pause everything again** (e.g. between programmes): set `AUTOMATION_SUSPENDED = true`, redeploy, and confirm the log line `[AUTOMATION SUSPENDED] … All automated cron jobs and background checkers are suspended.` Individual jobs also honour `options.force` for manual admin triggers.
 
 ---
 
@@ -150,9 +153,15 @@ When moving this folder to another disk (e.g., `D:\HCC-AutoEngage`):
    ```
 5. **Quick Verification Script**:
    ```bash
-   node -e "import('./src/services/quiz/sessionQuestionManager.js').then(m => console.log('Ready for Day', m.getDayQuestionSet('2026-11-15').meta.dayNumber))"
+   # Confirms the Phase 2 calendar resolves days 1-15 from the configured start date
+   node -e "import('./src/services/learning/gitLearningManager.js').then(m => console.log('Day 1 =', m.calculateProgrammeDay('2026-11-30','2026-11-30'), '| Day 15 =', m.calculateProgrammeDay('2026-11-30','2026-12-14')))"
    ```
-   *(Expected output: `Ready for Day 7`)*
+   *(Expected output: `Day 1 = 1 | Day 15 = 15`)*
+
+6. **Run the test suite before pushing** (this is what CI enforces):
+   ```bash
+   npm run verify
+   ```
 
 ---
 

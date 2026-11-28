@@ -6,12 +6,13 @@ HCC AutoEngage is a cloud-hosted Discord automation platform designed to drive a
 
 ---
 
-## 📌 Project Status: Phase 1 Sprint Concluded (Nov 9 – 15, 2026)
+## 📌 Project Status: Phase 2 Staged for Launch (Nov 30 – Dec 14, 2026)
 
-The initial **7-Day Daily Tech Challenge Sprint** has successfully concluded. All 6 development phases are implemented. 
-Automated background cron drops are currently **SUSPENDED** (`AUTOMATION_SUSPENDED = true`) in standby mode while Phase 2 planning commences.
+The initial **7-Day Daily Tech Challenge Sprint (Nov 9 – 15)** has concluded and been archived. All 6 development phases are implemented.
 
-> 🚀 **Update:** 15-Day Git & GitHub Learning Programme fully integrated with morning resource cards, evening 10-question timed quizzes (15s/Q), `/learning` commands, and existing leaderboard sync.
+The **15-Day Git & GitHub Learning Programme** is built, content-verified, and scheduled for a **Monday, November 30, 2026 at 09:00 AM IST** launch. Morning resource cards, evening 10-question timed quizzes (15s/Q), `/learning` commands, and existing leaderboard sync are all wired up.
+
+Automated background cron drops are **ACTIVE** (`AUTOMATION_SUSPENDED = false` in `src/services/automation/scheduler.js`). To pause them, flip that flag to `true` and redeploy — `initScheduler()` then registers zero jobs and startup reconciliation is skipped.
 
 ### 🏆 7-Day Sprint Highlights
 * **Duration:** 7 Consecutive Days (Nov 9 – Nov 15, 2026).
@@ -242,6 +243,18 @@ npm start
 # Development mode (with file watcher):
 npm run dev
 ```
+
+### 4. Testing & Continuous Integration
+
+The suite uses Node's built-in test runner — no extra dependencies. `scripts/test-env.mjs` injects placeholder credentials so tests never touch Supabase or the Discord gateway.
+
+```bash
+npm run lint     # node --check across every .js/.mjs/.cjs file
+npm test         # 40 unit tests (programme calendar, content integrity, question bank)
+npm run verify   # lint + tests, exactly what CI runs
+```
+
+`.github/workflows/ci.yml` runs `lint` and `test` on Node 20 and 22 for every push and pull request to `main`.
 
 ---
 

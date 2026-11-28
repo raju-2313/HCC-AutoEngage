@@ -33,12 +33,19 @@ const HR = '──────────────────────�
  * Calculates current programme day (1–15) based on a starting date string (YYYY-MM-DD).
  * Defaults to config.app.gitProgrammeStartDate or GIT_PROGRAMME_START_DATE (defaults to 2026-11-30).
  * Returns null if today is before the start date or past day 15.
+ *
+ * @param {string} [startDateStr] Programme start date in YYYY-MM-DD (Asia/Kolkata).
+ * @param {string} [todayOverride] Optional "today" in YYYY-MM-DD, used by tests and admin previews.
+ *                                 Defaults to the current Asia/Kolkata date.
  */
-export function calculateProgrammeDay(startDateStr = config?.app?.gitProgrammeStartDate || process.env.GIT_PROGRAMME_START_DATE || '2026-11-30') {
+export function calculateProgrammeDay(
+  startDateStr = config?.app?.gitProgrammeStartDate || process.env.GIT_PROGRAMME_START_DATE || '2026-11-30',
+  todayOverride = null
+) {
   if (!startDateStr) return null;
 
   try {
-    const todayStr = new Intl.DateTimeFormat('en-CA', {
+    const todayStr = todayOverride || new Intl.DateTimeFormat('en-CA', {
       timeZone: 'Asia/Kolkata',
       year: 'numeric',
       month: '2-digit',

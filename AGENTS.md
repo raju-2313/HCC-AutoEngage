@@ -33,7 +33,8 @@
    - **Slash Commands:** `/learning progress` (ephemeral member scorecard) and `/learning admin-drop` (admin manual trigger/testing).
    - **Interactive Teaser:** Teaser message posted live in `#💬・general` (`1538470672722952303`) with interactive buttons (`sprint_im_in`, `sprint_remind_me`) returning private ephemeral confirmations.
    - **Database Status:** `git_learning_progress` Supabase table migrated (`migrations/006_git_learning_programme.sql`) and verified clean (0 rows) ready for Monday.
-   - **Code Quality:** All 109 JS files pass `node --check` with 0 syntax errors.
+   - **Code Quality:** `npm run lint` parses every JS file in the repo (121 files) with `node --check`; `npm test` runs 40 unit tests covering the programme calendar, all 15 content packages, the question bank and IST date maths. Both run in CI on Node 20 and 22.
+   - **CI:** `.github/workflows/ci.yml` gates `main` on `npm run lint` + `npm test`. Do not push to `main` with a red check — it deploys straight to Railway.
 
 ---
 
@@ -151,12 +152,13 @@ QUIZ_QUESTION_TIME_SECONDS=15
 
 When modifying or extending this codebase, follow these non-negotiable rules:
 
-1. **Always Check Syntax Before Committing:**
+1. **Always Verify Before Committing:**
    ```bash
-   node --check <modified_file.js>
-   # Or verify all src files:
-   Get-ChildItem -Path src -Recurse -Filter "*.js" | ForEach-Object { node --check $_.FullName }
+   npm run lint    # node --check across src/, scripts/, test/ and root config files
+   npm test        # Node's built-in test runner; no external test framework
+   npm run verify  # both, identical to the CI job
    ```
+   Any new business logic (scoring, scheduling, calendar maths, content parsing) ships with a focused test under `test/`. Tests must not hit Supabase or Discord — `scripts/test-env.mjs` supplies placeholder credentials via `--import`.
 2. **Never Break Discord 3-Second Interaction Window:**
    Discord requires button interactions and slash commands to be acknowledged within **3000ms**. Always use `await interaction.deferReply({ flags: MessageFlags.Ephemeral })` or respond immediately with `interaction.reply()`. Never perform slow database queries before replying or deferring.
 3. **Use Ephemeral Flags for Private Responses:**
