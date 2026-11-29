@@ -11,7 +11,7 @@
   {
     "title": "About READMEs",
     "publisher": "GitHub Docs",
-    "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-the-repository-readme-file",
+    "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes",
     "type": "Official Docs",
     "est_read_time_minutes": 5,
     "what_you_learn": "Why every repository needs a README, where it displays, and standard sections.",
@@ -20,7 +20,7 @@
   {
     "title": "Learn GitHub-Flavored Markdown Syntax and Formatting",
     "publisher": "freeCodeCamp News",
-    "url": "https://www.freecodecamp.org/news/learn-github-flavored-markdown-syntax-and-formatting-with-examples/",
+    "url": "https://www.freecodecamp.org/news/github-flavored-markdown-syntax-examples",
     "type": "Written Tutorial",
     "est_read_time_minutes": 8,
     "what_you_learn": "Practical guide to headings (#), bold/italic, lists, task lists, code blocks (```), and links.",
