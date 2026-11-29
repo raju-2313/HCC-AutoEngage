@@ -106,11 +106,23 @@ async function main() {
 
   // Prevent unhandled rejections from crashing the process silently
   process.on('unhandledRejection', (reason) => {
-    logger.error('Unhandled promise rejection', { reason: String(reason) });
+    logger.error('Unhandled promise rejection intercepted by Sentry', { reason: String(reason) });
+    import('./services/automation/watchdog.js').then((m) => {
+      m.sendEmergencyAlert({
+        title: 'Unhandled Promise Rejection',
+        error: reason instanceof Error ? reason : new Error(String(reason)),
+      }).catch(() => {});
+    }).catch(() => {});
   });
 
   process.on('uncaughtException', (err) => {
-    logger.error('Uncaught exception intercepted', { error: err.message, stack: err.stack });
+    logger.error('Uncaught exception intercepted by Sentry', { error: err.message, stack: err.stack });
+    import('./services/automation/watchdog.js').then((m) => {
+      m.sendEmergencyAlert({
+        title: 'Uncaught Exception Intercepted',
+        error: err,
+      }).catch(() => {});
+    }).catch(() => {});
     // Keep process alive for non-fatal errors; exit only if fatal memory corruption
     if (err.message && err.message.includes('out of memory')) {
       setTimeout(() => process.exit(1), 500);

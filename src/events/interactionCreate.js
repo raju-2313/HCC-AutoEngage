@@ -74,6 +74,30 @@ export async function execute(interaction, client) {
       user:     interaction.user.tag,
     });
 
+    if (interaction.customId.startsWith('watchdog_retry:')) {
+      await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+      const [, type, dayStr] = interaction.customId.split(':');
+      const day = parseInt(dayStr, 10) || 1;
+      try {
+        const { runGitMorningAnnouncementJob, runGitEveningQuizJob } = await import('../services/automation/scheduler.js');
+        if (type === 'morning') {
+          const res = await runGitMorningAnnouncementJob(interaction.client, { dayNumber: day, force: true });
+          if (res?.success) {
+            return interaction.editReply({ content: `✅ **Watchdog Recovery:** Day ${day} Morning Card successfully posted to production!` });
+          }
+          return interaction.editReply({ content: `❌ **Watchdog Recovery Failed:** ${res?.error || 'Unknown error'}` });
+        } else if (type === 'quiz') {
+          const res = await runGitEveningQuizJob(interaction.client, { dayNumber: day, force: true });
+          if (res?.success) {
+            return interaction.editReply({ content: `✅ **Watchdog Recovery:** Day ${day} Evening Quiz session successfully started!` });
+          }
+          return interaction.editReply({ content: `❌ **Watchdog Recovery Failed:** ${res?.error || 'Unknown error'}` });
+        }
+      } catch (retryErr) {
+        return interaction.editReply({ content: `❌ **Watchdog Error:** \`${retryErr.message}\`` });
+      }
+    }
+
     if (interaction.customId.startsWith('quiz_ans:')) {
       return handleQuizAnswerInteraction(interaction);
     }

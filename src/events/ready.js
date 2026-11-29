@@ -11,6 +11,7 @@ import { ActivityType } from 'discord.js';
 import { logger } from '../utils/logger.js';
 import { initScheduler } from '../services/automation/scheduler.js';
 import { initializeVoiceRecovery } from '../services/voice/voiceService.js';
+import { initWatchdog } from '../services/automation/watchdog.js';
 
 export const name = 'clientReady';
 export const once = true;
@@ -21,6 +22,9 @@ export function execute(client) {
     guilds: client.guilds.cache.size,
     users:  client.guilds.cache.reduce((acc, g) => acc + g.memberCount, 0),
   });
+
+  // Initialize 24/7 Watchdog Sentry
+  initWatchdog(client);
 
   // Initialize Automation Scheduler (Phase 5)
   initScheduler(client);

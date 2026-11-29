@@ -605,6 +605,15 @@ export async function runGitMorningAnnouncementJob(client, options = {}) {
   }
 
   logger.error('Failed to post Git Morning Announcement after retries', { dayNumber, error: lastError?.message });
+  import('./watchdog.js').then((m) => {
+    m.sendEmergencyAlert({
+      title: `Morning Announcement Failed (Day ${dayNumber})`,
+      error: lastError || new Error('Announcement failed after retries'),
+      context: { dayNumber, channelId },
+      recoveryAction: { type: 'morning', day: dayNumber, label: `Publish Day ${dayNumber} Card` },
+    }).catch(() => {});
+  }).catch(() => {});
+
   return { success: false, error: lastError?.message };
 }
 
@@ -639,6 +648,14 @@ export async function runGitEveningQuizJob(client, options = {}) {
     return sessionResult;
   } catch (err) {
     logger.error('Failed to run Git Evening Quiz Job', { dayNumber, error: err.message });
+    import('./watchdog.js').then((m) => {
+      m.sendEmergencyAlert({
+        title: `Evening Quiz Launch Failed (Day ${dayNumber})`,
+        error: err,
+        context: { dayNumber, channelId },
+        recoveryAction: { type: 'quiz', day: dayNumber, label: `Launch Day ${dayNumber} Quiz` },
+      }).catch(() => {});
+    }).catch(() => {});
     return { success: false, error: err.message };
   }
 }
