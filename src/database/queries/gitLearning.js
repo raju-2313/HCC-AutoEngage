@@ -150,3 +150,40 @@ export async function getDayLearningStats(programmeDay) {
     return null;
   }
 }
+
+/**
+ * Retrieves all learning progress records with optional day and status filters.
+ */
+export async function getAllLearningProgress({ day = null, status = null, limit = 50 } = {}) {
+  try {
+    let query = supabaseAdmin
+      .from('git_learning_progress')
+      .select('*')
+      .order('updated_at', { ascending: false });
+
+    if (day) {
+      query = query.eq('programme_day', day);
+    }
+    if (status && status !== 'all') {
+      query = query.eq('learning_status', status);
+    }
+    if (limit) {
+      query = query.limit(limit);
+    }
+
+    const { data, error } = await query;
+    if (error) {
+      if (error.code === 'PGRST205' || error.message?.includes('schema cache')) {
+        logger.warn('⚠️ git_learning_progress table pending migration 006 in Supabase.');
+        return [];
+      }
+      logger.warn('Error fetching all learning progress', { error: error.message });
+      return [];
+    }
+
+    return data || [];
+  } catch (err) {
+    logger.warn('Failed to query all learning progress', { error: err.message });
+    return [];
+  }
+}

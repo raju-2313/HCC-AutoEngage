@@ -18,6 +18,7 @@ import {
   upsertLearningProgress,
   getMemberLearningProgress,
   getDayLearningStats,
+  getAllLearningProgress,
 } from '../../database/queries/gitLearning.js';
 import { upsertMember, updateMemberPoints } from '../../database/queries/members.js';
 import { config } from '../../config/index.js';
@@ -459,5 +460,108 @@ export async function handleGitLearningTaskInteraction(interaction) {
       content: 'Could not update your practical task status right now. Please try again.',
     });
   }
+}
+
+/**
+ * Builds the administrator participant tracker embed featuring a monospace table.
+ */
+export async function buildAdminProgressEmbed({ client, day = null, status = null, limit = 20 } = {}) {
+  const targetDay = day || calculateProgrammeDay() || 1;
+  const records = await getAllLearningProgress({ day: targetDay, status, limit });
+  const stats = await getDayLearningStats(targetDay);
+
+  const pad = (str, len) => {
+    str = String(str ?? '');
+    if (str.length > len) return str.slice(0, len - 1) + '…';
+    return str.padEnd(len, ' ');
+  };
+
+  const colStudent = 16;
+  const colDay = 4;
+  const colStatus = 12;
+  const colTask = 5;
+  const colQuiz = 6;
+  const colDate = 17;
+
+  let tableStr = '';
+  if (records.length === 0) {
+    tableStr = `No participant records found for Day ${targetDay}${status && status !== 'all' ? ` with status '${status}'` : ''} yet.`;
+  } else {
+    // Resolve usernames asynchronously in parallel
+    const resolvedRows = await Promise.all(
+      records.map(async (r) => {
+        let name = r.discord_id;
+        try {
+          const u = await client?.users?.fetch(r.discord_id).catch(() => null);
+          if (u) name = u.globalName || u.username;
+        } catch {}
+        return {
+          student: name,
+          day: r.programme_day,
+          status: r.learning_status,
+          task: r.practical_task_done,
+          quizAttempted: r.quiz_attempted,
+          quizScore: r.quiz_score,
+          updatedAt: new Date(r.updated_at),
+        };
+      })
+    );
+
+    const header = `┌─${'─'.repeat(colStudent)}─┬─${'─'.repeat(colDay)}─┬─${'─'.repeat(colStatus)}─┬─${'─'.repeat(colTask)}─┬─${'─'.repeat(colQuiz)}─┬─${'─'.repeat(colDate)}─┐\n` +
+      `│ ${pad('Student', colStudent)} │ ${pad('Day', colDay)} │ ${pad('Status', colStatus)} │ ${pad('Task', colTask)} │ ${pad('Quiz', colQuiz)} │ ${pad('Date & Time', colDate)} │\n` +
+      `├─${'─'.repeat(colStudent)}─┼─${'─'.repeat(colDay)}─┼─${'─'.repeat(colStatus)}─┼─${'─'.repeat(colTask)}─┼─${'─'.repeat(colQuiz)}─┼─${'─'.repeat(colDate)}─┤`;
+
+    const rows = resolvedRows.map((r) => {
+      const student = pad(r.student, colStudent);
+      const dayStr = pad(`D${String(r.day).padStart(2, '0')}`, colDay);
+      const statusMap = {
+        in_progress: 'In Progress',
+        completed: 'Completed',
+        need_help: 'Need Help',
+        not_started: 'Not Started',
+      };
+      const statusStr = pad(statusMap[r.status] || r.status, colStatus);
+      const taskStr = pad(r.task ? 'Done' : 'No', colTask);
+      const quizStr = pad(r.quizAttempted ? `${r.quizScore}pt` : '--', colQuiz);
+      const dateStr = pad(
+        r.updatedAt.toLocaleString('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          day: '2-digit',
+          month: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true,
+        }),
+        colDate
+      );
+      return `│ ${student} │ ${dayStr} │ ${statusStr} │ ${taskStr} │ ${quizStr} │ ${dateStr} │`;
+    });
+
+    const footer = `└─${'─'.repeat(colStudent)}─┴─${'─'.repeat(colDay)}─┴─${'─'.repeat(colStatus)}─┴─${'─'.repeat(colTask)}─┴─${'─'.repeat(colQuiz)}─┴─${'─'.repeat(colDate)}─┘`;
+
+    tableStr = [header, ...rows, footer].join('\n');
+  }
+
+  const embed = new EmbedBuilder()
+    .setColor(BRAND_GREEN)
+    .setTitle(`📊  HCC Git & GitHub Programme — Day ${String(targetDay).padStart(2, '0')} Tracker`)
+    .setDescription(
+      `**Live participant engagement log for Day ${targetDay}:**\n` +
+      `\`\`\`text\n${tableStr}\n\`\`\``
+    )
+    .addFields(
+      { name: '👥 Total Active', value: String(stats?.totalEngaged ?? records.length), inline: true },
+      { name: '🟡 In Progress', value: String(stats?.inProgress ?? 0), inline: true },
+      { name: '🟢 Completed', value: String(stats?.completed ?? 0), inline: true },
+      { name: '🛠️ Tasks Done', value: String(stats?.tasksDone ?? 0), inline: true },
+      { name: '🧠 Quizzes Taken', value: String(stats?.quizzesTaken ?? 0), inline: true },
+      { name: '❓ Need Help', value: String(stats?.needHelp ?? 0), inline: true }
+    )
+    .setFooter({
+      text: `HCC Admin Suite • Showing ${records.length} recent record(s) • Timezone: Asia/Kolkata (IST)`,
+    })
+    .setTimestamp();
+
+  return embed;
 }
 

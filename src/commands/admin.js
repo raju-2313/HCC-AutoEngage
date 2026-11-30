@@ -244,6 +244,31 @@ export const data = new SlashCommandBuilder()
           .setName('recalculate')
           .setDescription('Recalculate engagement leaderboards across all members.')
       )
+  )
+  .addSubcommand((sub) =>
+    sub
+      .setName('learning')
+      .setDescription('View participant progress for the 15-Day Git & GitHub Learning Programme.')
+      .addIntegerOption((opt) =>
+        opt
+          .setName('day')
+          .setDescription('Programme day (1–15, defaults to current day)')
+          .setMinValue(1)
+          .setMaxValue(15)
+          .setRequired(false)
+      )
+      .addStringOption((opt) =>
+        opt
+          .setName('status')
+          .setDescription('Filter by learning status')
+          .setRequired(false)
+          .addChoices(
+            { name: 'All Statuses', value: 'all' },
+            { name: '🟡 In Progress', value: 'in_progress' },
+            { name: '🟢 Completed', value: 'completed' },
+            { name: '❓ Need Help', value: 'need_help' }
+          )
+      )
   );
 
 export async function execute(interaction) {
@@ -270,6 +295,19 @@ export async function execute(interaction) {
     if (!group && sub === 'purge') {
       const amount = interaction.options.getInteger('amount') || 50;
       return executePurge(interaction, amount);
+    }
+
+    // ── 0b. /admin learning ────────────────────────────────────────────────────
+    if (!group && sub === 'learning') {
+      const day = interaction.options.getInteger('day');
+      const status = interaction.options.getString('status');
+      const { buildAdminProgressEmbed } = await import('../services/learning/gitLearningManager.js');
+      const embed = await buildAdminProgressEmbed({
+        client: interaction.client,
+        day,
+        status,
+      });
+      return interaction.editReply({ embeds: [embed] });
     }
 
     // ── 1. /admin stats ───────────────────────────────────────────────────────
