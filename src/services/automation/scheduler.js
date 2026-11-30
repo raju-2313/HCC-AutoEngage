@@ -57,6 +57,7 @@ let isWeeklyEmojiJobRunning = false;
 let isGitMorningJobRunning = false;
 let isGitEveningQuizJobRunning = false;
 let lastPostedMorningDay = null;
+let lastPostedEveningDay = null;
 
 /**
  * Resolves a channel by ID with fallback.
@@ -659,6 +660,11 @@ export async function runGitEveningQuizJob(client, options = {}) {
     return { success: false, reason: 'JOB_ALREADY_RUNNING' };
   }
 
+  if (lastPostedEveningDay === dayNumber && !options.force) {
+    logger.info(`Git Evening Quiz for Day ${dayNumber} already launched today. Skipping duplicate drop.`);
+    return { success: true, reason: 'ALREADY_LAUNCHED_FOR_DAY', dayNumber };
+  }
+
   const channelId = options.channelId || config.discord.channels.quiz;
   isGitEveningQuizJobRunning = true;
 
@@ -673,6 +679,10 @@ export async function runGitEveningQuizJob(client, options = {}) {
         ? `📢 **[Test Mode] Evening Git & GitHub Quiz (Day ${dayNumber}: ${questionBank.meta.topic}) is starting in 30 seconds!**\n10 questions (15s per question) — points & XP update existing leaderboard:`
         : `📢 **@everyone — The Evening Git & GitHub Quiz (Day ${dayNumber}: ${questionBank.meta.topic}) is starting in 30 seconds!**\nGet ready for 10 questions (15s per question) to climb the community leaderboard! ⚡`,
     });
+
+    if (sessionResult?.success) {
+      lastPostedEveningDay = dayNumber;
+    }
 
     return sessionResult;
   } catch (err) {
