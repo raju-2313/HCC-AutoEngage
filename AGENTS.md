@@ -30,7 +30,7 @@
    - **Content:** All 15 days generated and verified in `learning-content/git-github/day-01/` to `day-15/` (150 quiz questions, daily practical tasks, morning announcement cards).
    - **Launch Date:** **Monday, November 30, 2026 at 09:00 AM IST**.
    - **Automation State:** Live (`AUTOMATION_SUSPENDED = false` in `src/services/automation/scheduler.js`).
-   - **Slash Commands:** `/learning progress` (ephemeral member scorecard) and `/learning admin-drop` (admin manual trigger/testing).
+   - **Slash Commands:** `/learning progress` (ephemeral member scorecard), `/learning admin-drop` (admin manual trigger/testing), and `/learning admin-track` (or `/admin learning` for real-time participant tracking table).
    - **Interactive Teaser:** Teaser message posted live in `#💬・general` (`1538470672722952303`) with interactive buttons (`sprint_im_in`, `sprint_remind_me`) returning private ephemeral confirmations.
    - **Database Status:** `git_learning_progress` Supabase table migrated (`migrations/006_git_learning_programme.sql`) and verified clean (0 rows) ready for Monday.
    - **Code Quality:** `npm run lint` parses every JS file in the repo (121 files) with `node --check`; `npm test` runs 40 unit tests covering the programme calendar, all 15 content packages, the question bank and IST date maths. Both run in CI on Node 20 and 22.
