@@ -130,7 +130,7 @@ export async function buildWeeklyDigestEmbeds() {
       },
       {
         name: '🚀  Next Week\'s Target',
-        value: `Daily challenges at **07:00 PM IST**`,
+        value: `Daily challenges at **08:30 PM IST**`,
         inline: true,
       }
     )

@@ -60,7 +60,7 @@ Automated background cron drops are **ACTIVE** (`AUTOMATION_SUSPENDED = false` i
 | **2** | **Data Layer** | Supabase client singleton, migration schemas, member profiles, logs | ✅ Complete |
 | **3** | **Quiz Engine** | 10-question timed sessions, 15s answer clocks, Discord buttons, ephemeral feedback | ✅ Complete |
 | **4** | **Gamification** | Points (+10), XP (+20), streak tracking, level calculations, `/profile`, `/leaderboard` | ✅ Complete |
-| **5** | **Automation** | Cron scheduler (19:00 IST drops), expired quiz auto-close, recovery reconciler | ✅ Complete |
+| **5** | **Automation** | Cron scheduler (20:30 IST drops), expired quiz auto-close, recovery reconciler | ✅ Complete |
 | **6** | **Admin Suite** | `/admin points`, `/admin quiz`, `/admin announce`, `/admin stats`, `/purge` | ✅ Complete |
 | **★** | **Engagement Engine** | Voice study session duration tracking, custom channel multipliers | ✅ Complete |
 | **★** | **Media Curation** | Moderated Sticker & Emoji discovery pipelines with human review queues | ✅ Complete |
@@ -86,7 +86,7 @@ Automated background cron drops are **ACTIVE** (`AUTOMATION_SUSPENDED = false` i
 A structured, beginner-friendly learning experience where members study curated resources during the day and test understanding in an evening quiz.
 
 ### 🌟 Key Architecture & Leaderboard Integration
-* **Cadence:** Morning study drop (09:00 AM IST) → daytime self-learning & practical task → evening timed quiz (07:00 PM IST).
+* **Cadence:** Morning study drop (09:00 AM IST) → daytime self-learning & practical task → evening timed quiz (08:30 PM IST).
 * **Existing Leaderboard Sync:** Every quiz question answered awards **+10 Points / +20 XP** directly to the member's profile in the **same existing leaderboard** used in the Sprint event. No split leaderboards!
 * **150 Curated Questions:** 10 questions/day across 15 days, with **15-second timers** and verified explanations.
 * **Hands-on Practical Tasks:** 15 progressive terminal exercises. Clicking **"Task Done"** awards a **+5 XP** bonus.
@@ -196,7 +196,7 @@ SUPABASE_SERVICE_ROLE_KEY="your_service_role_key"
 
 # Application Settings
 TZ="Asia/Kolkata"
-QUIZ_POST_TIME="19:00"
+QUIZ_POST_TIME="20:30"
 ADMIN_ROLE_NAME="HCC Admin"
 ```
 

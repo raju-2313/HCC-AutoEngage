@@ -129,7 +129,7 @@ export async function execute(interaction, client) {
               "You're officially on the list for the **HCC 15-Day Git & GitHub Sprint!**\n\n" +
               "Here's what to expect starting **Monday, 30 Nov at 9:00 AM IST:**\n" +
               "📖 A morning learning card drops daily\n" +
-              "⚡ An evening 10-question timed quiz follows at 7:00 PM\n" +
+              "⚡ An evening 10-question timed quiz follows at 8:30 PM\n" +
               "🏆 Points update the community leaderboard in real-time\n\n" +
               "**Use `/learning progress` anytime** to track your Day-by-Day score, tasks, and quiz results.\n\n" +
               "_See you Monday! Let's get those commits flowing. 🚀_",

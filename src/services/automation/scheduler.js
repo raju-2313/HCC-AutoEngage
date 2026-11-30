@@ -3,7 +3,7 @@
  * Automated Cron and Scheduling System (Phase 5).
  *
  * Runs background jobs in Asia/Kolkata timezone:
- *   1. Daily Quiz Drop (19:00 / 07:00 PM IST from Day 2 onward)
+ *   1. Daily Quiz Drop (20:30 / 08:30 PM IST from Day 2 onward)
  *   2. Daily Quiz Auto-Close (23:59 IST)
  *   3. Weekly Sunday Leaderboard Post & DB Snapshot (Sunday 21:00 IST)
  *   4. Monthly Winner Crowning & Champion Announcement (1st of month 00:05 IST)
@@ -640,7 +640,7 @@ export async function runGitMorningAnnouncementJob(client, options = {}) {
 }
 
 /**
- * Job 11: Git Programme Evening 10-Question Quiz Drop (07:00 PM IST)
+ * Job 11: Git Programme Evening 10-Question Quiz Drop (08:30 PM IST)
  */
 export async function runGitEveningQuizJob(client, options = {}) {
   if (AUTOMATION_SUSPENDED && !options.force) {
@@ -716,7 +716,7 @@ export async function reconcileMissedJobsOnStartup(client) {
 
   try {
     const today = getKolkataDateString();
-    const [targetHourStr = '19', targetMinStr = '00'] = (config.app.quizPostTime || '19:00').split(':');
+    const [targetHourStr = '20', targetMinStr = '30'] = (config.app.quizPostTime || '20:30').split(':');
     const targetHour = parseInt(targetHourStr, 10);
     const targetMin = parseInt(targetMinStr, 10);
 
@@ -767,10 +767,10 @@ export async function reconcileMissedJobsOnStartup(client) {
 }
 
 /**
- * Builds a cron expression from a "HH:MM" time string (e.g. "19:00" → "0 19 * * *").
+ * Builds a cron expression from a "HH:MM" time string (e.g. "20:30" → "30 20 * * *").
  */
 function timeToCron(timeStr) {
-  const [h = '19', m = '00'] = (timeStr || '19:00').split(':');
+  const [h = '20', m = '30'] = (timeStr || '20:30').split(':');
   return `${parseInt(m, 10)} ${parseInt(h, 10)} * * *`;
 }
 
@@ -789,7 +789,7 @@ export function initScheduler(client) {
   const timezone = config.app.timezone || 'Asia/Kolkata';
   logger.info(`Initializing HCC automation scheduler (Timezone: ${timezone})…`);
 
-  // 1. Daily Quiz Drop (Configured via QUIZ_POST_TIME — now 07:00 PM IST / 19:00)
+  // 1. Daily Quiz Drop (Configured via QUIZ_POST_TIME — now 08:30 PM IST / 20:30)
   const quizCron = timeToCron(config.app.quizPostTime);
   const taskDailyQuiz = cron.schedule(
     quizCron,
@@ -871,7 +871,7 @@ export function initScheduler(client) {
   );
   activeTasks.set('gitMorningAnnouncement', taskGitMorning);
 
-  // 11. Git Programme Evening 10-Question Quiz Drop (Defaults to 07:00 PM IST)
+  // 11. Git Programme Evening 10-Question Quiz Drop (Defaults to 08:30 PM IST)
   const taskGitEveningQuiz = cron.schedule(
     quizCron,
     () => runGitEveningQuizJob(client),

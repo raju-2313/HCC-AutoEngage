@@ -20,7 +20,7 @@
 * **Current Operating State:** **ACTIVE & OPERATIONAL**.
   * `AUTOMATION_SUSPENDED = false` in `src/services/automation/scheduler.js`.
   * Morning concept drop cron runs daily at **09:00 AM IST** in `#💬・general` (`1538470672722952303`).
-  * Evening 10-question timed quiz cron runs daily at **07:00 PM (19:00) IST** in `#💬・general` (`1538470672722952303`).
+  * Evening 10-question timed quiz cron runs daily at **08:30 PM (20:30) IST** in `#💬・general` (`1538470672722952303`).
   * Keep-alive heartbeat pings every 5 minutes to prevent container sleep.
   * Teaser message and interactive buttons (`sprint_im_in`, `sprint_remind_me`) are live in `#💬・general`.
   * All 15 days of curriculum (150 quiz questions) are loaded in `learning-content/git-github/`.
@@ -122,7 +122,7 @@ HCC-AutoEngage/
 │   ├── events/                 # Discord gateway event handlers (interactionCreate, ready)
 │   ├── scripts/                # Diagnostic, testing, and manual run utilities
 │   ├── services/
-│   │   ├── automation/         # scheduler.js (node-cron daily drops at 19:00 IST)
+│   │   ├── automation/         # scheduler.js (node-cron daily drops at 20:30 IST)
 │   │   ├── quiz/               # dailyTimedSessionEngine.js, quizService.js, sessionQuestionManager.js
 │   │   └── recognition/        # engagementScoringService.js, weeklyAnnouncementService.js
 │   └── utils/                  # logger.js, embeds.js, leaderboardTips.js
@@ -165,4 +165,4 @@ When moving this folder to another disk (e.g., `D:\HCC-AutoEngage`):
 
 ---
 
-*Handoff complete. The automated engine on Railway is self-sufficient and will execute all remaining days automatically at 19:00 IST.*
+*Handoff complete. The automated engine on Railway is self-sufficient and will execute all remaining days automatically at 20:30 IST.*

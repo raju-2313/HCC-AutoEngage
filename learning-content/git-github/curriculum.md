@@ -248,7 +248,7 @@ Designed specifically for **HCC AutoEngage** (`discord.js` v14), preserving the 
 │ Create a free GitHub account and note 3 ways version control helps      │
 │ in team or college projects.                                            │
 │                                                                         │
-│ ⏱️ Estimated Time: ~20 mins  ·  Evening Quiz tonight at 07:00 PM IST    │
+│ ⏱️ Estimated Time: ~20 mins  ·  Evening Quiz tonight at 08:30 PM IST    │
 └─────────────────────────────────────────────────────────────────────────┘
   [ ▶ Watch Video (Link) ]   [ 📖 Read Guide (Link) ]
   [ ⬜ Not Started ]  [ 🔄 In Progress ]  [ ✅ Completed ]  [ 🙋 Need Help ]

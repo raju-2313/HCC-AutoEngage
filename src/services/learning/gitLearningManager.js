@@ -141,7 +141,7 @@ export function buildMorningAnnouncementPayload(dayNumber) {
       `### 🛠️  **TODAY'S PRACTICAL TASK: ${practicalTask.title}**\n${taskStepsText}\n\n` +
       `> 🎯 **Expected:** ${practicalTask.expected_output}\n\n` +
       `${HR}\n\n` +
-      `⏰ **Quiz Tonight:** 10 questions at **07:00 PM IST** (15s per Q) · **+10 pts / +20 XP** on the leaderboard!`
+      `⏰ **Quiz Tonight:** 10 questions at **08:30 PM IST** (15s per Q) · **+10 pts / +20 XP** on the leaderboard!`
     )
     .addFields(
       { name: '⏱️ Study Time', value: `~${topic.estimated_time_minutes} mins`, inline: true },
@@ -328,7 +328,7 @@ export function getGitProgrammeQuestionBank(dayNumber) {
       totalQuestions: formattedQuestions.length,
       questionTimeSec: 15,
       dateLabel: `Day ${dayNumber} of 15: ${topic.title}`,
-      startTime: '07:00 PM IST',
+      startTime: '08:30 PM IST',
       isGitProgramme: true,
     },
     questions: formattedQuestions,
@@ -372,7 +372,7 @@ export async function handleGitLearningStatusInteraction(interaction) {
       color = 0xF1C40F;
     } else if (status === 'completed') {
       title = '🟢 Study Material Completed!';
-      msg = `Fantastic job completing **Day ${dayNumber}** study material!\nGet ready for the evening quiz at **07:00 PM IST** to test your knowledge and climb the leaderboard!`;
+      msg = `Fantastic job completing **Day ${dayNumber}** study material!\nGet ready for the evening quiz at **08:30 PM IST** to test your knowledge and climb the leaderboard!`;
       color = BRAND_GREEN;
     } else if (status === 'need_help') {
       title = '❓ Help Request Recorded';

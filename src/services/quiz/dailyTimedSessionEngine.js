@@ -436,7 +436,7 @@ export async function runDailyTimedSession({
     let standingsText = '';
 
     if (sortedRankings.length === 0) {
-      standingsText = '> *No answers were submitted during today\'s session.*\n> Be ready for the next challenge at 07:00 PM IST!';
+      standingsText = '> *No answers were submitted during today\'s session.*\n> Be ready for the next challenge at 08:30 PM IST!';
     } else {
       const top3 = sortedRankings.slice(0, 3);
       podiumSection = top3
@@ -476,7 +476,7 @@ export async function runDailyTimedSession({
       .addFields(
         { name: '👥 Challengers', value: `${sortedRankings.length} members`, inline: true },
         { name: '🎯 Total Answers', value: `${totalAnswersLogged} (${totalCorrectLogged} correct)`, inline: true },
-        { name: '🔥 Next Challenge', value: isLastDay ? (meta.isGitProgramme ? '15-Day Git Programme Concluded! 🏆' : '7-Day Sprint Concluded! 🏆') : 'Tomorrow @ 07:00 PM IST', inline: true }
+        { name: '🔥 Next Challenge', value: isLastDay ? (meta.isGitProgramme ? '15-Day Git Programme Concluded! 🏆' : '7-Day Sprint Concluded! 🏆') : 'Tomorrow @ 08:30 PM IST', inline: true }
       )
       .setFooter({
         text: `HCC AutoEngage • Day ${meta.dayNumber}/${totalDays} Complete  │  Wrap-up announcement (Ping 2 of 2)`,
