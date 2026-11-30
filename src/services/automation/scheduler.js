@@ -54,6 +54,9 @@ let isMonthlyJobRunning = false;
 let isStreakJobRunning = false;
 let isWeeklyStickerJobRunning = false;
 let isWeeklyEmojiJobRunning = false;
+let isGitMorningJobRunning = false;
+let isGitEveningQuizJobRunning = false;
+let lastPostedMorningDay = null;
 
 /**
  * Resolves a channel by ID with fallback.
@@ -567,54 +570,72 @@ export async function runGitMorningAnnouncementJob(client, options = {}) {
     logger.info('🛑 Git Programme Morning Announcement skipped: Today is outside the 15-day programme window or programme has not started yet.');
     return { success: true, reason: 'OUTSIDE_PROGRAMME_WINDOW' };
   }
-  const channelId = options.channelId || config.discord.channels.quiz;
 
-  let lastError = null;
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    try {
-      const channel = await client.channels.fetch(channelId).catch(() => null);
-      if (!channel) {
-        logger.warn('Skipping Git Morning Announcement: Target channel not found', { channelId });
-        return { success: false, reason: 'CHANNEL_NOT_FOUND' };
-      }
-
-      const payload = buildMorningAnnouncementPayload(dayNumber);
-      if (options.suppressEveryonePing) {
-        payload.content = payload.content.replace('@everyone', '**[Test Mode — Ping Suppressed]**');
-      }
-
-      const msg = await channel.send({
-        ...payload,
-        allowedMentions: options.suppressEveryonePing ? { parse: [] } : { parse: ['everyone'] },
-      });
-
-      logger.info(`Git Morning Announcement for Day ${dayNumber} posted successfully! ✅`, {
-        channelId,
-        messageId: msg.id,
-        attempt,
-      });
-
-      return { success: true, messageId: msg.id };
-    } catch (err) {
-      lastError = err;
-      logger.warn(`Git Morning Announcement attempt ${attempt} failed`, { dayNumber, attempt, error: err.message });
-      if (attempt < 2) {
-        await new Promise((resolve) => setTimeout(resolve, 3000));
-      }
-    }
+  // Duplicate protection & lock guard
+  if (isGitMorningJobRunning && !options.force) {
+    logger.warn('Git Morning Announcement already in progress. Skipping concurrent run.');
+    return { success: false, reason: 'JOB_ALREADY_RUNNING' };
   }
 
-  logger.error('Failed to post Git Morning Announcement after retries', { dayNumber, error: lastError?.message });
-  import('./watchdog.js').then((m) => {
-    m.sendEmergencyAlert({
-      title: `Morning Announcement Failed (Day ${dayNumber})`,
-      error: lastError || new Error('Announcement failed after retries'),
-      context: { dayNumber, channelId },
-      recoveryAction: { type: 'morning', day: dayNumber, label: `Publish Day ${dayNumber} Card` },
-    }).catch(() => {});
-  }).catch(() => {});
+  if (lastPostedMorningDay === dayNumber && !options.force) {
+    logger.info(`Git Morning Announcement for Day ${dayNumber} already posted today. Skipping duplicate drop.`);
+    return { success: true, reason: 'ALREADY_POSTED_FOR_DAY', dayNumber };
+  }
 
-  return { success: false, error: lastError?.message };
+  const channelId = options.channelId || config.discord.channels.quiz;
+  isGitMorningJobRunning = true;
+
+  let lastError = null;
+  try {
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const channel = await client.channels.fetch(channelId).catch(() => null);
+        if (!channel) {
+          logger.warn('Skipping Git Morning Announcement: Target channel not found', { channelId });
+          return { success: false, reason: 'CHANNEL_NOT_FOUND' };
+        }
+
+        const payload = buildMorningAnnouncementPayload(dayNumber);
+        if (options.suppressEveryonePing) {
+          payload.content = payload.content.replace('@everyone', '**[Test Mode — Ping Suppressed]**');
+        }
+
+        const msg = await channel.send({
+          ...payload,
+          allowedMentions: options.suppressEveryonePing ? { parse: [] } : { parse: ['everyone'] },
+        });
+
+        lastPostedMorningDay = dayNumber;
+        logger.info(`Git Morning Announcement for Day ${dayNumber} posted successfully! ✅`, {
+          channelId,
+          messageId: msg.id,
+          attempt,
+        });
+
+        return { success: true, messageId: msg.id };
+      } catch (err) {
+        lastError = err;
+        logger.warn(`Git Morning Announcement attempt ${attempt} failed`, { dayNumber, attempt, error: err.message });
+        if (attempt < 2) {
+          await new Promise((resolve) => setTimeout(resolve, 3000));
+        }
+      }
+    }
+
+    logger.error('Failed to post Git Morning Announcement after retries', { dayNumber, error: lastError?.message });
+    import('./watchdog.js').then((m) => {
+      m.sendEmergencyAlert({
+        title: `Morning Announcement Failed (Day ${dayNumber})`,
+        error: lastError || new Error('Announcement failed after retries'),
+        context: { dayNumber, channelId },
+        recoveryAction: { type: 'morning', day: dayNumber, label: `Publish Day ${dayNumber} Card` },
+      }).catch(() => {});
+    }).catch(() => {});
+
+    return { success: false, error: lastError?.message };
+  } finally {
+    isGitMorningJobRunning = false;
+  }
 }
 
 /**
@@ -631,7 +652,15 @@ export async function runGitEveningQuizJob(client, options = {}) {
     logger.info('🛑 Git Programme Evening Quiz skipped: Today is outside the 15-day programme window or programme has not started yet.');
     return { success: true, reason: 'OUTSIDE_PROGRAMME_WINDOW' };
   }
+
+  // Duplicate protection & lock guard
+  if (isGitEveningQuizJobRunning && !options.force) {
+    logger.warn('Git Evening Quiz already in progress. Skipping concurrent run.');
+    return { success: false, reason: 'JOB_ALREADY_RUNNING' };
+  }
+
   const channelId = options.channelId || config.discord.channels.quiz;
+  isGitEveningQuizJobRunning = true;
 
   try {
     const questionBank = getGitProgrammeQuestionBank(dayNumber);
@@ -657,6 +686,8 @@ export async function runGitEveningQuizJob(client, options = {}) {
       }).catch(() => {});
     }).catch(() => {});
     return { success: false, error: err.message };
+  } finally {
+    isGitEveningQuizJobRunning = false;
   }
 }
 
