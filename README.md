@@ -15,13 +15,14 @@ The **15-Day Git & GitHub Learning Programme** is built, content-verified, and s
 Automated background cron drops are **ACTIVE** (`AUTOMATION_SUSPENDED = false` in `src/services/automation/scheduler.js`). To pause them, flip that flag to `true` and redeploy — `initScheduler()` then registers zero jobs and startup reconciliation is skipped.
 
 ### 🏆 7-Day Sprint Highlights
-* **Duration:** 7 Consecutive Days (Nov 9 – Nov 15, 2026).
-* **Participation:** 30 Unique Campus Members.
-* **Activity:** 639 Total Submissions · 428 Correct Answers (67% Community Accuracy).
-* **Official Podium:**
-  * 🥇 **Champion:** `karan20071` — **530 pts** · 1,135 XP (73% accuracy)
-  * 🥈 **Runner-Up:** `krishnaacharya08` — **520 pts** · 1,115 XP (75% accuracy)
-  * 🥉 **3rd Place:** `samiksha_2007` — **450 pts** · 935 XP (83% accuracy)
+
+- **Duration:** 7 Consecutive Days (Nov 9 – Nov 15, 2026).
+- **Participation:** 30 Unique Campus Members.
+- **Activity:** 639 Total Submissions · 428 Correct Answers (67% Community Accuracy).
+- **Official Podium:**
+  - 🥇 **Champion:** `karan20071` — **530 pts** · 1,135 XP (73% accuracy)
+  - 🥈 **Runner-Up:** `krishnaacharya08` — **520 pts** · 1,115 XP (75% accuracy)
+  - 🥉 **3rd Place:** `samiksha_2007` — **450 pts** · 935 XP (83% accuracy)
 
 ---
 
@@ -41,43 +42,43 @@ Automated background cron drops are **ACTIVE** (`AUTOMATION_SUSPENDED = false` i
 
 ## 🛠️ Architecture & Tech Stack
 
-| Component | Technology | Purpose |
-| :--- | :--- | :--- |
-| **Runtime** | Node.js v20+ (ES Modules) | Asynchronous event loop & process management |
-| **Discord SDK** | `discord.js` v14 | Gateway interactions, button components, and embeds |
-| **Database** | Supabase (PostgreSQL 15) | Relational persistence, atomic RPC procedures, and RLS |
-| **Scheduler** | `node-cron` | Timezone-aware (Asia/Kolkata) cron triggers |
-| **Production Hosting** | Railway | 24/7 containerized cloud deployment with auto-CI |
-| **Health Monitoring** | Native HTTP Server | Lightweight `/ping` & `/health` endpoints on port 8080 |
+| Component              | Technology                | Purpose                                                |
+| :--------------------- | :------------------------ | :----------------------------------------------------- |
+| **Runtime**            | Node.js v20+ (ES Modules) | Asynchronous event loop & process management           |
+| **Discord SDK**        | `discord.js` v14          | Gateway interactions, button components, and embeds    |
+| **Database**           | Supabase (PostgreSQL 15)  | Relational persistence, atomic RPC procedures, and RLS |
+| **Scheduler**          | `node-cron`               | Timezone-aware (Asia/Kolkata) cron triggers            |
+| **Production Hosting** | Railway                   | 24/7 containerized cloud deployment with auto-CI       |
+| **Health Monitoring**  | Native HTTP Server        | Lightweight `/ping` & `/health` endpoints on port 8080 |
 
 ---
 
 ## ✅ Feature Implementation Matrix
 
-| Phase | Milestone | Features & Capabilities | Status |
-| :---: | :--- | :--- | :---: |
-| **1** | **Foundation** | Client bootstrap, gateway connection, `/ping`, `/help`, structured logging | ✅ Complete |
-| **2** | **Data Layer** | Supabase client singleton, migration schemas, member profiles, logs | ✅ Complete |
-| **3** | **Quiz Engine** | 10-question timed sessions, 15s answer clocks, Discord buttons, ephemeral feedback | ✅ Complete |
-| **4** | **Gamification** | Points (+10), XP (+20), streak tracking, level calculations, `/profile`, `/leaderboard` | ✅ Complete |
-| **5** | **Automation** | Cron scheduler (20:30 IST drops), expired quiz auto-close, recovery reconciler | ✅ Complete |
-| **6** | **Admin Suite** | `/admin points`, `/admin quiz`, `/admin announce`, `/admin stats`, `/purge` | ✅ Complete |
-| **★** | **Engagement Engine** | Voice study session duration tracking, custom channel multipliers | ✅ Complete |
-| **★** | **Media Curation** | Moderated Sticker & Emoji discovery pipelines with human review queues | ✅ Complete |
+| Phase | Milestone             | Features & Capabilities                                                                 |   Status    |
+| :---: | :-------------------- | :-------------------------------------------------------------------------------------- | :---------: |
+| **1** | **Foundation**        | Client bootstrap, gateway connection, `/ping`, `/help`, structured logging              | ✅ Complete |
+| **2** | **Data Layer**        | Supabase client singleton, migration schemas, member profiles, logs                     | ✅ Complete |
+| **3** | **Quiz Engine**       | 10-question timed sessions, 15s answer clocks, Discord buttons, ephemeral feedback      | ✅ Complete |
+| **4** | **Gamification**      | Points (+10), XP (+20), streak tracking, level calculations, `/profile`, `/leaderboard` | ✅ Complete |
+| **5** | **Automation**        | Cron scheduler (20:30 IST drops), expired quiz auto-close, recovery reconciler          | ✅ Complete |
+| **6** | **Admin Suite**       | `/admin points`, `/admin quiz`, `/admin announce`, `/admin stats`, `/purge`             | ✅ Complete |
+| **★** | **Engagement Engine** | Voice study session duration tracking, custom channel multipliers                       | ✅ Complete |
+| **★** | **Media Curation**    | Moderated Sticker & Emoji discovery pipelines with human review queues                  | ✅ Complete |
 
 ---
 
 ## 📅 7-Day Challenge Sprint Calendar
 
-| Date | Day | Topic | Category | Format | Status |
-| :--- | :---: | :--- | :---: | :--- | :---: |
-| **Nov 9** | Day 1 | Python Basics | `python` | 10 Rapid Questions | ✅ Complete |
-| **Nov 10** | Day 2 | C Programming Basics | `c` | 10 Rapid Questions | ✅ Complete |
-| **Nov 11** | Day 3 | Loops & Iterations | `python` | 10 Rapid Questions | ✅ Complete |
-| **Nov 12** | Day 4 | Conditionals & Logic | `python` / logic | 10 Rapid Questions | ✅ Complete |
-| **Nov 13** | Day 5 | Git & GitHub | `bash` | 10 Rapid Questions | ✅ Complete |
-| **Nov 14** | Day 6 | HTML & Web Foundations | `html` | 10 Rapid Questions | ✅ Complete |
-| **Nov 15** | Day 7 | Tech & Computer Basics | `plain / cs` | 10 Rapid Questions (Finale) | ✅ Complete |
+| Date       |  Day  | Topic                  |     Category     | Format                      |   Status    |
+| :--------- | :---: | :--------------------- | :--------------: | :-------------------------- | :---------: |
+| **Nov 9**  | Day 1 | Python Basics          |     `python`     | 10 Rapid Questions          | ✅ Complete |
+| **Nov 10** | Day 2 | C Programming Basics   |       `c`        | 10 Rapid Questions          | ✅ Complete |
+| **Nov 11** | Day 3 | Loops & Iterations     |     `python`     | 10 Rapid Questions          | ✅ Complete |
+| **Nov 12** | Day 4 | Conditionals & Logic   | `python` / logic | 10 Rapid Questions          | ✅ Complete |
+| **Nov 13** | Day 5 | Git & GitHub           |      `bash`      | 10 Rapid Questions          | ✅ Complete |
+| **Nov 14** | Day 6 | HTML & Web Foundations |      `html`      | 10 Rapid Questions          | ✅ Complete |
+| **Nov 15** | Day 7 | Tech & Computer Basics |   `plain / cs`   | 10 Rapid Questions (Finale) | ✅ Complete |
 
 ---
 
@@ -86,17 +87,18 @@ Automated background cron drops are **ACTIVE** (`AUTOMATION_SUSPENDED = false` i
 A structured, beginner-friendly learning experience where members study curated resources during the day and test understanding in an evening quiz.
 
 ### 🌟 Key Architecture & Leaderboard Integration
-* **Cadence:** Morning study drop (09:00 AM IST) → daytime self-learning & practical task → evening timed quiz (08:30 PM IST).
-* **Existing Leaderboard Sync:** Every quiz question answered awards **+10 Points / +20 XP** directly to the member's profile in the **same existing leaderboard** used in the Sprint event. No split leaderboards!
-* **150 Curated Questions:** 10 questions/day across 15 days, with **15-second timers** and verified explanations.
-* **Hands-on Practical Tasks:** 15 progressive terminal exercises. Clicking **"Task Done"** awards a **+5 XP** bonus.
-* **Interactive Tracking:** Members self-report status (**🟡 In Progress**, **🟢 Completed**, **❓ Need Help**) and inspect their full 15-day checklist via `/learning progress`.
 
-| Part | Days | Focus | Practical Milestone |
-| :---: | :---: | :--- | :--- |
-| **Part A: Git Fundamentals** | Days 1–6 | Local VCS, Git vs GitHub, install, config, 3-stage workflow, commit history, undoing mistakes (`restore`, `reset`, `revert`), `.gitignore` & `README.md` | Initialize local repo, commit files, configure `.gitignore` |
-| **Part B: GitHub Fundamentals** | Days 7–11 | Remote repositories (`origin`), syncing (`push`, `clone`, `pull`, `fetch`), branching fundamentals, merging (`fast-forward` vs 3-way), merge conflicts | Push to GitHub, branch isolation, resolve merge conflict |
-| **Part C: Real-World Collaboration** | Days 12–15 | Forking open source, upstream syncing, Pull Requests (PRs), code reviews, GitHub Issues & Discussions, end-to-end Capstone simulation | Fork repo, open PR, auto-close Issue via PR, full 8-step workflow |
+- **Cadence:** Morning study drop (09:00 AM IST) → daytime self-learning & practical task → evening timed quiz (08:30 PM IST).
+- **Existing Leaderboard Sync:** Every quiz question answered awards **+10 Points / +20 XP** directly to the member's profile in the **same existing leaderboard** used in the Sprint event. No split leaderboards!
+- **150 Curated Questions:** 10 questions/day across 15 days, with **15-second timers** and verified explanations.
+- **Hands-on Practical Tasks:** 15 progressive terminal exercises. Clicking **"Task Done"** awards a **+5 XP** bonus.
+- **Interactive Tracking:** Members self-report status (**🟡 In Progress**, **🟢 Completed**, **❓ Need Help**) and inspect their full 15-day checklist via `/learning progress`.
+
+|                 Part                 |    Days    | Focus                                                                                                                                                    | Practical Milestone                                               |
+| :----------------------------------: | :--------: | :------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------- |
+|     **Part A: Git Fundamentals**     |  Days 1–6  | Local VCS, Git vs GitHub, install, config, 3-stage workflow, commit history, undoing mistakes (`restore`, `reset`, `revert`), `.gitignore` & `README.md` | Initialize local repo, commit files, configure `.gitignore`       |
+|   **Part B: GitHub Fundamentals**    | Days 7–11  | Remote repositories (`origin`), syncing (`push`, `clone`, `pull`, `fetch`), branching fundamentals, merging (`fast-forward` vs 3-way), merge conflicts   | Push to GitHub, branch isolation, resolve merge conflict          |
+| **Part C: Real-World Collaboration** | Days 12–15 | Forking open source, upstream syncing, Pull Requests (PRs), code reviews, GitHub Issues & Discussions, end-to-end Capstone simulation                    | Fork repo, open PR, auto-close Issue via PR, full 8-step workflow |
 
 ---
 
@@ -149,28 +151,30 @@ HCC-AutoEngage/
 ## 🤖 Slash Command Reference
 
 ### Member Commands
-| Command | Options | Description |
-| :--- | :--- | :--- |
-| `/profile` | `[user]` | View points, total XP, current level, streak, and quiz stats |
-| `/leaderboard` | `[timeframe]` | View current server standings (All-time, Weekly, Monthly) |
-| `/learning progress` | — | View personal 15-day Git & GitHub progress, practical tasks, and quiz scores |
-| `/quiz stats` | — | Check personal quiz completion numbers and win rates |
-| `/engagement me` | — | View text chat, reaction, and voice study session scores |
-| `/ping` | — | Verify bot connectivity and measure Discord API latency |
-| `/help` | — | Explore command documentation and instructions |
+
+| Command              | Options       | Description                                                                  |
+| :------------------- | :------------ | :--------------------------------------------------------------------------- |
+| `/profile`           | `[user]`      | View points, total XP, current level, streak, and quiz stats                 |
+| `/leaderboard`       | `[timeframe]` | View current server standings (All-time, Weekly, Monthly)                    |
+| `/learning progress` | —             | View personal 15-day Git & GitHub progress, practical tasks, and quiz scores |
+| `/quiz stats`        | —             | Check personal quiz completion numbers and win rates                         |
+| `/engagement me`     | —             | View text chat, reaction, and voice study session scores                     |
+| `/ping`              | —             | Verify bot connectivity and measure Discord API latency                      |
+| `/help`              | —             | Explore command documentation and instructions                               |
 
 ### Administrator Commands (`HCC Admin` / Administrator Role Required)
-| Command | Options | Description |
-| :--- | :--- | :--- |
-| `/admin announce leaderboard` | `[channel] [ping_everyone] [top]` | Broadcast official Final Leaderboard with podium and @everyone ping |
-| `/learning admin-drop` | `<day> <action> [channel] [ping_everyone]` | Trigger a morning study card or evening 10-Q timed quiz for any programme day |
-| `/admin announce weekly` | — | Broadcast the weekly community digest and honors |
-| `/admin points` | `<user> <amount> [xp] [reason]` | Manually award or deduct points/XP with audit trail |
-| `/admin quiz publish` | `[question_id]` | Manually drop a daily quiz into the quiz channel |
-| `/admin quiz close` | — | Force-close the active quiz challenge immediately |
-| `/admin streak reset` | `<user>` | Reset a member's daily participation streak |
-| `/admin stats` | — | Inspect server-wide participation and health metrics |
-| `/purge` | `[amount]` | Bulk-delete bot-authored messages in the current channel |
+
+| Command                       | Options                                    | Description                                                                   |
+| :---------------------------- | :----------------------------------------- | :---------------------------------------------------------------------------- |
+| `/admin announce leaderboard` | `[channel] [ping_everyone] [top]`          | Broadcast official Final Leaderboard with podium and @everyone ping           |
+| `/learning admin-drop`        | `<day> <action> [channel] [ping_everyone]` | Trigger a morning study card or evening 10-Q timed quiz for any programme day |
+| `/admin announce weekly`      | —                                          | Broadcast the weekly community digest and honors                              |
+| `/admin points`               | `<user> <amount> [xp] [reason]`            | Manually award or deduct points/XP with audit trail                           |
+| `/admin quiz publish`         | `[question_id]`                            | Manually drop a daily quiz into the quiz channel                              |
+| `/admin quiz close`           | —                                          | Force-close the active quiz challenge immediately                             |
+| `/admin streak reset`         | `<user>`                                   | Reset a member's daily participation streak                                   |
+| `/admin stats`                | —                                          | Inspect server-wide participation and health metrics                          |
+| `/purge`                      | `[amount]`                                 | Bulk-delete bot-authored messages in the current channel                      |
 
 ---
 
@@ -207,23 +211,24 @@ ADMIN_ROLE_NAME="HCC Admin"
 During live sprint execution, four system challenges were resolved to protect competitive fairness:
 
 1. **Discord 3s Gateway ACK Timeout (`(!) This interaction failed`):**
-   * *Challenge:* When 20+ students clicked answer buttons simultaneously, network latency to Supabase occasionally exceeded Discord's 3000ms acknowledgment window.
-   * *Resolution:* Executed an **Interior Gap Detection audit** across 639 submissions. Identified 27 participants whose responses were dropped between active questions and awarded full compensation (+10 pts / +20 XP per dropped question, total 1,570 pts).
+   - _Challenge:_ When 20+ students clicked answer buttons simultaneously, network latency to Supabase occasionally exceeded Discord's 3000ms acknowledgment window.
+   - _Resolution:_ Executed an **Interior Gap Detection audit** across 639 submissions. Identified 27 participants whose responses were dropped between active questions and awarded full compensation (+10 pts / +20 XP per dropped question, total 1,570 pts).
 2. **Late-Click Race Conditions:**
-   * *Challenge:* Clicks submitted with <2s remaining arrived while the question was closing, throwing unhandled exceptions.
-   * *Resolution:* Handled `QUIZ_EXPIRED` cleanly, delivering an ephemeral advisory to tap earlier.
+   - _Challenge:_ Clicks submitted with <2s remaining arrived while the question was closing, throwing unhandled exceptions.
+   - _Resolution:_ Handled `QUIZ_EXPIRED` cleanly, delivering an ephemeral advisory to tap earlier.
 3. **Announcement Permissions:**
-   * *Challenge:* `#📢・announcements` denied message permissions to `@everyone`, blocking automated winner posts.
-   * *Resolution:* Added `HCC Moderator` role to the bot and hardcoded safe channel resolution fallbacks.
+   - _Challenge:_ `#📢・announcements` denied message permissions to `@everyone`, blocking automated winner posts.
+   - _Resolution:_ Added `HCC Moderator` role to the bot and hardcoded safe channel resolution fallbacks.
 4. **Railway Environment Variable Typos:**
-   * *Challenge:* A malformed channel ID in Railway's dashboard caused `Channel Not Found`.
-   * *Resolution:* Enforced verified constant channel routing in code.
+   - _Challenge:_ A malformed channel ID in Railway's dashboard caused `Channel Not Found`.
+   - _Resolution:_ Enforced verified constant channel routing in code.
 
 ---
 
 ## 💻 Quick Start & Local Development
 
 ### 1. Clone & Install
+
 ```bash
 git clone https://github.com/raju-2313/HCC-AutoEngage.git
 cd HCC-AutoEngage
@@ -231,11 +236,13 @@ npm install
 ```
 
 ### 2. Register Slash Commands
+
 ```bash
 node src/scripts/deployCommands.js
 ```
 
 ### 3. Launch the Bot
+
 ```bash
 # Production mode:
 npm start
@@ -261,4 +268,4 @@ npm run verify   # lint + tests, exactly what CI runs
 ## ⚖️ License & Disclaimer
 
 Maintained by the **HackerRank Campus Crew (HCC)** core team.  
-*HCC AutoEngage is an open-source community initiative. It is not officially affiliated with or endorsed by HackerRank.*
+_HCC AutoEngage is an open-source community initiative. It is not officially affiliated with or endorsed by HackerRank._

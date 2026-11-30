@@ -7,12 +7,19 @@
  * any other module could reach main (and therefore Railway) unnoticed.
  */
 
-import { readdirSync } from 'node:fs';
-import { join, extname, relative } from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { readdirSync } from "node:fs";
+import { join, extname, relative } from "node:path";
+import { execFileSync } from "node:child_process";
 
-const IGNORED_DIRS = new Set(['node_modules', '.git', '.agents', 'coverage', 'learning-content', 'scratch']);
-const EXTENSIONS = new Set(['.js', '.mjs', '.cjs']);
+const IGNORED_DIRS = new Set([
+  "node_modules",
+  ".git",
+  ".agents",
+  "coverage",
+  "learning-content",
+  "scratch",
+]);
+const EXTENSIONS = new Set([".js", ".mjs", ".cjs"]);
 
 function collectFiles(dir) {
   const files = [];
@@ -27,14 +34,17 @@ function collectFiles(dir) {
   return files;
 }
 
-const files = collectFiles('.').sort();
+const files = collectFiles(".").sort();
 const failures = [];
 
 for (const file of files) {
   try {
-    execFileSync(process.execPath, ['--check', file], { stdio: 'pipe' });
+    execFileSync(process.execPath, ["--check", file], { stdio: "pipe" });
   } catch (err) {
-    failures.push({ file: relative(process.cwd(), file), output: err.stderr?.toString() || err.message });
+    failures.push({
+      file: relative(process.cwd(), file),
+      output: err.stderr?.toString() || err.message,
+    });
   }
 }
 
@@ -42,7 +52,9 @@ if (failures.length > 0) {
   for (const failure of failures) {
     console.error(`\u2717 ${failure.file}\n${failure.output}`);
   }
-  console.error(`\n${failures.length} of ${files.length} file(s) failed the syntax check.`);
+  console.error(
+    `\n${failures.length} of ${files.length} file(s) failed the syntax check.`,
+  );
   process.exit(1);
 }
 

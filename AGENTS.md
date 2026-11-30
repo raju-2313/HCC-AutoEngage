@@ -13,6 +13,7 @@
 **HCC-AutoEngage** is a 24/7 automated Discord bot engine built for the **HackerRank Campus Crew (HCC)**. It handles automated daily learning drops, timed competitive quiz challenges with real-time countdowns, gamification XP & points scoring, leaderboard snapshots, and engagement analytics.
 
 ### Tech Stack
+
 - **Runtime:** Node.js (v20+ / v26 ESM, `"type": "module"`)
 - **Discord Framework:** `discord.js` (v14) with Gateway Intents (Guilds, Messages, Reactions, Members, Voice)
 - **Database:** Supabase (PostgreSQL with Row Level Security & service role admin client)
@@ -25,6 +26,7 @@
 ## 2. Current Project State (Live Progress)
 
 ### Completed Milestones
+
 1. **Phase 1 7-Day Sprint Testing (Nov 9 – Nov 15, 2026):** Finished and archived. 30 participants, 639 submissions, podium awarded.
 2. **Phase 2 — 15-Day Git & GitHub Learning Programme:** Fully engineered, audited, tested, and staged for launch.
    - **Content:** All 15 days generated and verified in `learning-content/git-github/day-01/` to `day-15/` (150 quiz questions, daily practical tasks, morning announcement cards).
@@ -95,24 +97,24 @@ HCC-AutoEngage/
 
 All automated background cron jobs run inside `src/services/automation/scheduler.js`:
 
-| Time (IST) | Job Name | Action | Channel |
-|---|---|---|---|
-| **09:00 AM** | `gitMorningAnnouncement` | Posts Day 1–15 morning concept card + practical task | `#💬・general` (`1538470672722952303`) |
-| **08:30 PM (20:30)** | `gitEveningQuiz` | Launches 10-question timed live quiz (30s countdown + 15s/Q) | `#💬・general` (`1538470672722952303`) |
-| **11:59 PM (23:59)** | `dailyClose` | Auto-closes any remaining open quiz | Database cleanup |
-| **03:00 AM** | `streakMaintenance` | Resets inactive streaks (>48 hrs) | Database maintenance |
-| **Every 5 mins** | `keepAlive` | HTTP self-ping & Supabase connection pool keep-alive | Local port 8080 / DB |
+| Time (IST)           | Job Name                 | Action                                                       | Channel                                |
+| -------------------- | ------------------------ | ------------------------------------------------------------ | -------------------------------------- |
+| **09:00 AM**         | `gitMorningAnnouncement` | Posts Day 1–15 morning concept card + practical task         | `#💬・general` (`1538470672722952303`) |
+| **08:30 PM (20:30)** | `gitEveningQuiz`         | Launches 10-question timed live quiz (30s countdown + 15s/Q) | `#💬・general` (`1538470672722952303`) |
+| **11:59 PM (23:59)** | `dailyClose`             | Auto-closes any remaining open quiz                          | Database cleanup                       |
+| **03:00 AM**         | `streakMaintenance`      | Resets inactive streaks (>48 hrs)                            | Database maintenance                   |
+| **Every 5 mins**     | `keepAlive`              | HTTP self-ping & Supabase connection pool keep-alive         | Local port 8080 / DB                   |
 
 ---
 
 ## 5. Verified Discord Channel IDs
 
-| Channel Purpose | Discord Channel ID | Notes |
-|---|---|---|
+| Channel Purpose                    | Discord Channel ID    | Notes                                                                    |
+| ---------------------------------- | --------------------- | ------------------------------------------------------------------------ |
 | **Main Quiz & General Discussion** | `1538470672722952303` | Primary production channel for quizzes, cards, and community interaction |
-| **Official Announcements** | `1538470372918165587` | Admin weekly roundups and champion crowning |
-| **Testing / Sandbox Channel** | `1567916304118063124` | Safety sandbox for dev testing (`TEST_CHANNEL_ID`) |
-| **Discord Guild (Server) ID** | `1537136248001536040` | Official HCC Server |
+| **Official Announcements**         | `1538470372918165587` | Admin weekly roundups and champion crowning                              |
+| **Testing / Sandbox Channel**      | `1567916304118063124` | Safety sandbox for dev testing (`TEST_CHANNEL_ID`)                       |
+| **Discord Guild (Server) ID**      | `1537136248001536040` | Official HCC Server                                                      |
 
 ---
 
@@ -166,7 +168,9 @@ When modifying or extending this codebase, follow these non-negotiable rules:
 4. **Timezone Awareness:**
    Never use local host time for calculations. Always format dates through `Asia/Kolkata`:
    ```javascript
-   new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date()); // YYYY-MM-DD
+   new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(
+     new Date(),
+   ); // YYYY-MM-DD
    ```
 5. **Database Error Resilience:**
    Never throw unhandled errors that can crash the bot process. Always wrap Supabase queries in try/catch and log with `logger.warn` or `logger.error`.
