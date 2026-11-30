@@ -3,9 +3,9 @@
  * Database operations for 15-Day Git & GitHub Learning Programme.
  */
 
-import { supabaseAdmin } from '../client.js';
-import { logger } from '../../utils/logger.js';
-import { getMemberByDiscordId } from './members.js';
+import { supabaseAdmin } from "../client.js";
+import { logger } from "../../utils/logger.js";
+import { getMemberByDiscordId } from "./members.js";
 
 /**
  * Creates or updates a member's progress for a specific programme day.
@@ -25,15 +25,20 @@ export async function upsertLearningProgress({
 
     // Fetch existing record if any
     const { data: existing, error: selectErr } = await supabaseAdmin
-      .from('git_learning_progress')
-      .select('*')
-      .eq('discord_id', discordId)
-      .eq('programme_day', programmeDay)
+      .from("git_learning_progress")
+      .select("*")
+      .eq("discord_id", discordId)
+      .eq("programme_day", programmeDay)
       .maybeSingle();
 
     if (selectErr) {
-      if (selectErr.code === 'PGRST205' || selectErr.message?.includes('schema cache')) {
-        logger.warn('⚠️ git_learning_progress table not yet created in Supabase. Run migrations/006_git_learning_programme.sql in Supabase SQL Editor.');
+      if (
+        selectErr.code === "PGRST205" ||
+        selectErr.message?.includes("schema cache")
+      ) {
+        logger.warn(
+          "⚠️ git_learning_progress table not yet created in Supabase. Run migrations/006_git_learning_programme.sql in Supabase SQL Editor.",
+        );
         return null;
       }
     }
@@ -46,40 +51,53 @@ export async function upsertLearningProgress({
     };
 
     if (learningStatus !== undefined) payload.learning_status = learningStatus;
-    if (practicalTaskDone !== undefined) payload.practical_task_done = practicalTaskDone;
-    if (practicalTaskNotes !== undefined) payload.practical_task_notes = practicalTaskNotes;
+    if (practicalTaskDone !== undefined)
+      payload.practical_task_done = practicalTaskDone;
+    if (practicalTaskNotes !== undefined)
+      payload.practical_task_notes = practicalTaskNotes;
     if (quizAttempted !== undefined) payload.quiz_attempted = quizAttempted;
     if (quizScore !== undefined) payload.quiz_score = quizScore;
 
     if (!existing) {
-      if (payload.learning_status === undefined) payload.learning_status = 'in_progress';
-      if (payload.practical_task_done === undefined) payload.practical_task_done = false;
+      if (payload.learning_status === undefined)
+        payload.learning_status = "in_progress";
+      if (payload.practical_task_done === undefined)
+        payload.practical_task_done = false;
       if (payload.quiz_attempted === undefined) payload.quiz_attempted = false;
       if (payload.quiz_score === undefined) payload.quiz_score = 0;
     }
 
     const { data, error } = await supabaseAdmin
-      .from('git_learning_progress')
-      .upsert(payload, { onConflict: 'discord_id,programme_day' })
+      .from("git_learning_progress")
+      .upsert(payload, { onConflict: "discord_id,programme_day" })
       .select()
       .single();
 
     if (error) {
-      if (error.code === 'PGRST205' || error.message?.includes('schema cache')) {
-        logger.warn('⚠️ git_learning_progress table not yet created in Supabase. Run migrations/006_git_learning_programme.sql in Supabase SQL Editor.');
+      if (
+        error.code === "PGRST205" ||
+        error.message?.includes("schema cache")
+      ) {
+        logger.warn(
+          "⚠️ git_learning_progress table not yet created in Supabase. Run migrations/006_git_learning_programme.sql in Supabase SQL Editor.",
+        );
         return null;
       }
-      logger.error('Error upserting git learning progress', { discordId, programmeDay, error: error.message });
+      logger.error("Error upserting git learning progress", {
+        discordId,
+        programmeDay,
+        error: error.message,
+      });
       throw error;
     }
 
     return data;
   } catch (err) {
-    if (err.message?.includes('schema cache') || err.code === 'PGRST205') {
-      logger.warn('⚠️ git_learning_progress table pending migration 006.');
+    if (err.message?.includes("schema cache") || err.code === "PGRST205") {
+      logger.warn("⚠️ git_learning_progress table pending migration 006.");
       return null;
     }
-    logger.warn('git_learning_progress table query failed', {
+    logger.warn("git_learning_progress table query failed", {
       error: err.message,
       discordId,
       programmeDay,
@@ -94,23 +112,33 @@ export async function upsertLearningProgress({
 export async function getMemberLearningProgress(discordId) {
   try {
     const { data, error } = await supabaseAdmin
-      .from('git_learning_progress')
-      .select('*')
-      .eq('discord_id', discordId)
-      .order('programme_day', { ascending: true });
+      .from("git_learning_progress")
+      .select("*")
+      .eq("discord_id", discordId)
+      .order("programme_day", { ascending: true });
 
     if (error) {
-      if (error.code === 'PGRST205' || error.message?.includes('schema cache')) {
-        logger.warn('⚠️ git_learning_progress table pending migration 006 in Supabase.');
+      if (
+        error.code === "PGRST205" ||
+        error.message?.includes("schema cache")
+      ) {
+        logger.warn(
+          "⚠️ git_learning_progress table pending migration 006 in Supabase.",
+        );
         return [];
       }
-      logger.warn('Error fetching member git learning progress', { discordId, error: error.message });
+      logger.warn("Error fetching member git learning progress", {
+        discordId,
+        error: error.message,
+      });
       return [];
     }
 
     return data || [];
   } catch (err) {
-    logger.warn('Failed to query git_learning_progress', { error: err.message });
+    logger.warn("Failed to query git_learning_progress", {
+      error: err.message,
+    });
     return [];
   }
 }
@@ -121,15 +149,20 @@ export async function getMemberLearningProgress(discordId) {
 export async function getDayLearningStats(programmeDay) {
   try {
     const { data, error } = await supabaseAdmin
-      .from('git_learning_progress')
-      .select('learning_status, practical_task_done, quiz_attempted')
-      .eq('programme_day', programmeDay);
+      .from("git_learning_progress")
+      .select("learning_status, practical_task_done, quiz_attempted")
+      .eq("programme_day", programmeDay);
 
     if (error) {
-      if (error.code === 'PGRST205' || error.message?.includes('schema cache')) {
+      if (
+        error.code === "PGRST205" ||
+        error.message?.includes("schema cache")
+      ) {
         return null;
       }
-      logger.warn('Failed to calculate day learning stats', { error: error.message });
+      logger.warn("Failed to calculate day learning stats", {
+        error: error.message,
+      });
       return null;
     }
 
@@ -137,16 +170,19 @@ export async function getDayLearningStats(programmeDay) {
 
     const stats = {
       totalEngaged: data.length,
-      inProgress: data.filter((r) => r.learning_status === 'in_progress').length,
-      completed: data.filter((r) => r.learning_status === 'completed').length,
-      needHelp: data.filter((r) => r.learning_status === 'need_help').length,
+      inProgress: data.filter((r) => r.learning_status === "in_progress")
+        .length,
+      completed: data.filter((r) => r.learning_status === "completed").length,
+      needHelp: data.filter((r) => r.learning_status === "need_help").length,
       tasksDone: data.filter((r) => r.practical_task_done).length,
       quizzesTaken: data.filter((r) => r.quiz_attempted).length,
     };
 
     return stats;
   } catch (err) {
-    logger.warn('Failed to calculate day learning stats', { error: err.message });
+    logger.warn("Failed to calculate day learning stats", {
+      error: err.message,
+    });
     return null;
   }
 }
@@ -154,18 +190,22 @@ export async function getDayLearningStats(programmeDay) {
 /**
  * Retrieves all learning progress records with optional day and status filters.
  */
-export async function getAllLearningProgress({ day = null, status = null, limit = 50 } = {}) {
+export async function getAllLearningProgress({
+  day = null,
+  status = null,
+  limit = 50,
+} = {}) {
   try {
     let query = supabaseAdmin
-      .from('git_learning_progress')
-      .select('*')
-      .order('updated_at', { ascending: false });
+      .from("git_learning_progress")
+      .select("*")
+      .order("updated_at", { ascending: false });
 
     if (day) {
-      query = query.eq('programme_day', day);
+      query = query.eq("programme_day", day);
     }
-    if (status && status !== 'all') {
-      query = query.eq('learning_status', status);
+    if (status && status !== "all") {
+      query = query.eq("learning_status", status);
     }
     if (limit) {
       query = query.limit(limit);
@@ -173,17 +213,26 @@ export async function getAllLearningProgress({ day = null, status = null, limit 
 
     const { data, error } = await query;
     if (error) {
-      if (error.code === 'PGRST205' || error.message?.includes('schema cache')) {
-        logger.warn('⚠️ git_learning_progress table pending migration 006 in Supabase.');
+      if (
+        error.code === "PGRST205" ||
+        error.message?.includes("schema cache")
+      ) {
+        logger.warn(
+          "⚠️ git_learning_progress table pending migration 006 in Supabase.",
+        );
         return [];
       }
-      logger.warn('Error fetching all learning progress', { error: error.message });
+      logger.warn("Error fetching all learning progress", {
+        error: error.message,
+      });
       return [];
     }
 
     return data || [];
   } catch (err) {
-    logger.warn('Failed to query all learning progress', { error: err.message });
+    logger.warn("Failed to query all learning progress", {
+      error: err.message,
+    });
     return [];
   }
 }

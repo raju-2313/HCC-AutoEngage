@@ -1,4 +1,5 @@
 # HCC AutoEngage: Git & GitHub 15-Day Learning Programme
+
 ## Phase 2 Content Packages & Validation Report
 
 **Programme:** 15-Day Git & GitHub Learning Programme  
@@ -11,6 +12,7 @@
 ## 1. Daily Content Packages Summary
 
 Every day folder under `learning-content/git-github/day-01/` through `day-15/` contains 7 structured JSON packages:
+
 1. `topic.json`: Metadata, title, difficulty, part (A/B/C), student-friendly intro, real-world context, estimated time.
 2. `visual-resources.json`: 1–2 verified free visual learning items (YouTube walkthroughs, explainers, interactive sandboxes).
 3. `reading-resources.json`: 1–3 verified documentation and written tutorial guides (Pro Git, Atlassian, GitHub Docs, freeCodeCamp).
@@ -23,25 +25,26 @@ Every day folder under `learning-content/git-github/day-01/` through `day-15/` c
 
 ## 2. Validation Matrix
 
-| Day | Part | Topic Title | Questions | Visual Track | Reading Track | Practical Task | Status |
-| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| **01** | A | What is Version Control & Git vs GitHub? | 10 (15s) | 2 verified | 2 verified | Explore real GitHub repo | ✅ Validated |
-| **02** | A | Installing Git & First-Time Configuration | 10 (15s) | 1 verified | 2 verified | Install & `git config` | ✅ Validated |
-| **03** | A | Creating Your First Repo & 3-Stage Workflow | 10 (15s) | 1 verified | 2 verified | `git init`, `add`, `commit` | ✅ Validated |
-| **04** | A | Inspecting History & Viewing Changes | 10 (15s) | 1 verified | 1 verified | `git log --oneline`, `diff` | ✅ Validated |
-| **05** | A | Undoing Mistakes Safely (restore, reset, revert) | 10 (15s) | 2 verified | 2 verified | `restore --staged`, `revert` | ✅ Validated |
-| **06** | A | Project Hygiene: .gitignore & README.md | 10 (15s) | 1 verified | 3 verified | Create `.gitignore` & README | ✅ Validated |
-| **07** | B | Remote Repositories & Connecting to GitHub | 10 (15s) | 2 verified | 2 verified | `git remote add origin` | ✅ Validated |
-| **08** | B | Syncing Code: push, clone, pull & fetch | 10 (15s) | 1 verified | 2 verified | Round-trip sync & pull | ✅ Validated |
-| **09** | B | Branching Fundamentals | 10 (15s) | 2 verified | 2 verified | Feature branch isolation | ✅ Validated |
-| **10** | B | Merging Branches | 10 (15s) | 1 verified | 1 verified | Merge to `main` & clean up | ✅ Validated |
-| **11** | B | Handling & Resolving Merge Conflicts | 10 (15s) | 1 verified | 1 verified | Trigger & resolve conflict | ✅ Validated |
-| **12** | C | Forking & Upstream Syncing | 10 (15s) | 1 verified | 1 verified | Fork repo & set upstream | ✅ Validated |
-| **13** | C | Pull Requests (PRs) & Code Reviews | 10 (15s) | 2 verified | 3 verified | Open, review, merge PR | ✅ Validated |
-| **14** | C | GitHub Issues, Discussions & Team Workflows | 10 (15s) | 1 verified | 2 verified | Issue + `Closes #1` in PR | ✅ Validated |
-| **15** | C | Capstone: Full Collaborative Workflow Simulation | 10 (15s) | 1 verified | 2 verified | End-to-end 8-step lifecycle | ✅ Validated |
+|  Day   | Part | Topic Title                                      | Questions | Visual Track | Reading Track |        Practical Task        |    Status    |
+| :----: | :--: | :----------------------------------------------- | :-------: | :----------: | :-----------: | :--------------------------: | :----------: |
+| **01** |  A   | What is Version Control & Git vs GitHub?         | 10 (15s)  |  2 verified  |  2 verified   |   Explore real GitHub repo   | ✅ Validated |
+| **02** |  A   | Installing Git & First-Time Configuration        | 10 (15s)  |  1 verified  |  2 verified   |    Install & `git config`    | ✅ Validated |
+| **03** |  A   | Creating Your First Repo & 3-Stage Workflow      | 10 (15s)  |  1 verified  |  2 verified   | `git init`, `add`, `commit`  | ✅ Validated |
+| **04** |  A   | Inspecting History & Viewing Changes             | 10 (15s)  |  1 verified  |  1 verified   | `git log --oneline`, `diff`  | ✅ Validated |
+| **05** |  A   | Undoing Mistakes Safely (restore, reset, revert) | 10 (15s)  |  2 verified  |  2 verified   | `restore --staged`, `revert` | ✅ Validated |
+| **06** |  A   | Project Hygiene: .gitignore & README.md          | 10 (15s)  |  1 verified  |  3 verified   | Create `.gitignore` & README | ✅ Validated |
+| **07** |  B   | Remote Repositories & Connecting to GitHub       | 10 (15s)  |  2 verified  |  2 verified   |   `git remote add origin`    | ✅ Validated |
+| **08** |  B   | Syncing Code: push, clone, pull & fetch          | 10 (15s)  |  1 verified  |  2 verified   |    Round-trip sync & pull    | ✅ Validated |
+| **09** |  B   | Branching Fundamentals                           | 10 (15s)  |  2 verified  |  2 verified   |   Feature branch isolation   | ✅ Validated |
+| **10** |  B   | Merging Branches                                 | 10 (15s)  |  1 verified  |  1 verified   |  Merge to `main` & clean up  | ✅ Validated |
+| **11** |  B   | Handling & Resolving Merge Conflicts             | 10 (15s)  |  1 verified  |  1 verified   |  Trigger & resolve conflict  | ✅ Validated |
+| **12** |  C   | Forking & Upstream Syncing                       | 10 (15s)  |  1 verified  |  1 verified   |   Fork repo & set upstream   | ✅ Validated |
+| **13** |  C   | Pull Requests (PRs) & Code Reviews               | 10 (15s)  |  2 verified  |  3 verified   |    Open, review, merge PR    | ✅ Validated |
+| **14** |  C   | GitHub Issues, Discussions & Team Workflows      | 10 (15s)  |  1 verified  |  2 verified   |  Issue + `Closes #1` in PR   | ✅ Validated |
+| **15** |  C   | Capstone: Full Collaborative Workflow Simulation | 10 (15s)  |  1 verified  |  2 verified   | End-to-end 8-step lifecycle  | ✅ Validated |
 
 **Totals:**
+
 - **Total Days:** 15
 - **Total Quiz Questions:** 150 (all with verified options, answers, point allocations, and explanations)
 - **Total Visual Resources:** 20 verified links
