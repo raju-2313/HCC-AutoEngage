@@ -190,9 +190,20 @@ export async function computeMonthlyWinners() {
     const w = winners[i];
     const rank = i + 1;
     try {
+      // get_leaderboard_standings does not return the member UUID, so resolve it from discord_id.
+      let memberId = w.id;
+      if (!memberId) {
+        const { data: member, error: memberErr } = await supabaseAdmin
+          .from('members')
+          .select('id')
+          .eq('discord_id', w.discord_id)
+          .single();
+        if (memberErr) throw memberErr;
+        memberId = member.id;
+      }
       const reward = await recordMonthlyReward({
         monthYear,
-        memberId: w.id,
+        memberId,
         discordId: w.discord_id,
         rank,
         rewardTitle: REWARD_TITLES[rank] ?? `Rank ${rank}`,
