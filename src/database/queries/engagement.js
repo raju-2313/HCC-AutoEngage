@@ -5,7 +5,7 @@
 
 import { supabaseAdmin } from "../client.js";
 import { logger } from "../../utils/logger.js";
-import { upsertMember } from "./members.js";
+import { upsertMember, getKolkataDateString } from "./members.js";
 
 // ─── Score & Channel Settings ─────────────────────────────────────────────────
 
@@ -367,6 +367,171 @@ export async function awardCommunityContribution({
 
 // ─── Engagement Leaderboard & Profiles ────────────────────────────────────────
 
+const SUPABASE_PAGE_SIZE = 1000;
+
+/**
+ * Fetches all rows from a Supabase query by paginating past PostgREST's 1000-row cap.
+ */
+async function fetchAllRows(buildQuery) {
+  const all = [];
+  let offset = 0;
+
+  while (true) {
+    const { data, error } = await buildQuery().range(
+      offset,
+      offset + SUPABASE_PAGE_SIZE - 1,
+    );
+    if (error) throw error;
+    if (!data || data.length === 0) break;
+
+    all.push(...data);
+    if (data.length < SUPABASE_PAGE_SIZE) break;
+    offset += SUPABASE_PAGE_SIZE;
+  }
+
+  return all;
+}
+
+/**
+ * Computes normalized engagement rankings from pre-fetched member and activity rows.
+ * Benchmarks scale dynamically to the period maximum (with baseline floors) so scores
+ * continue updating as members accumulate more quiz and engagement points.
+ */
+export function computeEngagementRankings({
+  members = [],
+  learningRows = [],
+  dailyStatsRows = [],
+  contribRows = [],
+  activeVoiceRows = [],
+  settings = null,
+  limit = 10,
+  nowMs = Date.now(),
+}) {
+  const learningWeight = Number(settings?.learning_weight ?? 0.4);
+  const textWeight = Number(settings?.text_weight ?? 0.25);
+  const reactionWeight = Number(settings?.reaction_weight ?? 0.1);
+  const voiceWeight = Number(settings?.voice_weight ?? 0.15);
+  const contribWeight = Number(settings?.contribution_weight ?? 0.1);
+
+  const memberMap = new Map();
+  for (const m of members) {
+    memberMap.set(m.id, {
+      member_id: m.id,
+      discord_id: m.discord_id,
+      username: m.username,
+      raw_learning: 0,
+      raw_text: 0,
+      raw_reaction: 0,
+      raw_voice: 0,
+      raw_contribution: 0,
+    });
+  }
+
+  for (const l of learningRows) {
+    const entry = memberMap.get(l.member_id);
+    if (entry) entry.raw_learning += Number(l.amount || 0);
+  }
+
+  for (const d of dailyStatsRows) {
+    const entry = memberMap.get(d.member_id);
+    if (entry) {
+      entry.raw_text += Number(d.text_points || 0);
+      entry.raw_reaction += Number(d.reaction_points || 0);
+      entry.raw_voice += Number(d.voice_points || 0);
+    }
+  }
+
+  for (const c of contribRows) {
+    const entry = memberMap.get(c.recipient_member_id);
+    if (entry) entry.raw_contribution += Number(c.points || 0);
+  }
+
+  for (const av of activeVoiceRows) {
+    const entry = memberMap.get(av.member_id);
+    if (entry && av.joined_at) {
+      const liveSec = Math.max(
+        0,
+        Math.floor((nowMs - new Date(av.joined_at).getTime()) / 1000),
+      );
+      entry.raw_voice += (liveSec / 60) * 0.5;
+    }
+  }
+
+  let maxLearning = 0;
+  let maxText = 0;
+  let maxReaction = 0;
+  let maxVoice = 0;
+  let maxContrib = 0;
+
+  for (const e of memberMap.values()) {
+    if (e.raw_learning > maxLearning) maxLearning = e.raw_learning;
+    if (e.raw_text > maxText) maxText = e.raw_text;
+    if (e.raw_reaction > maxReaction) maxReaction = e.raw_reaction;
+    if (e.raw_voice > maxVoice) maxVoice = e.raw_voice;
+    if (e.raw_contribution > maxContrib) maxContrib = e.raw_contribution;
+  }
+
+  // Dynamic benchmarks with baseline floors prevent score saturation after a single quiz
+  const bLearning = Math.max(80.0, maxLearning);
+  const bText = Math.max(120.0, maxText);
+  const bReaction = Math.max(30.0, maxReaction);
+  const bVoice = Math.max(60.0, maxVoice);
+  const bContrib = Math.max(40.0, maxContrib);
+
+  const rows = [];
+  for (const e of memberMap.values()) {
+    const norm_learning = Math.min(100, (e.raw_learning / bLearning) * 100);
+    const norm_text = Math.min(100, (e.raw_text / bText) * 100);
+    const norm_reaction = Math.min(100, (e.raw_reaction / bReaction) * 100);
+    const norm_voice = Math.min(100, (e.raw_voice / bVoice) * 100);
+    const norm_contribution = Math.min(
+      100,
+      (e.raw_contribution / bContrib) * 100,
+    );
+
+    let activeCategories = 0;
+    if (e.raw_learning > 0) activeCategories++;
+    if (e.raw_text > 0) activeCategories++;
+    if (e.raw_reaction > 0) activeCategories++;
+    if (e.raw_voice > 0) activeCategories++;
+    if (e.raw_contribution > 0) activeCategories++;
+
+    const baseScore =
+      norm_learning * learningWeight +
+      norm_text * textWeight +
+      norm_reaction * reactionWeight +
+      norm_voice * voiceWeight +
+      norm_contribution * contribWeight;
+
+    const synergy = activeCategories >= 4 ? 1.05 : 1.0;
+    const overall = Number((baseScore * synergy).toFixed(2));
+
+    if (overall > 0) {
+      rows.push({
+        member_id: e.member_id,
+        discord_id: e.discord_id,
+        username: e.username,
+        learning_score: Number(norm_learning.toFixed(1)),
+        text_score: Number(norm_text.toFixed(1)),
+        reaction_score: Number(norm_reaction.toFixed(1)),
+        voice_score: Number(norm_voice.toFixed(1)),
+        contribution_score: Number(norm_contribution.toFixed(1)),
+        overall_score: overall,
+        _raw_learning: e.raw_learning,
+      });
+    }
+  }
+
+  rows.sort(
+    (a, b) =>
+      b.overall_score - a.overall_score || b._raw_learning - a._raw_learning,
+  );
+  return rows.slice(0, limit).map(({ _raw_learning, ...rest }, idx) => ({
+    ...rest,
+    rank: idx + 1,
+  }));
+}
+
 export async function fetchEngagementLeaderboard(
   periodType = "weekly",
   limit = 10,
@@ -374,158 +539,64 @@ export async function fetchEngagementLeaderboard(
   let sinceDate;
   let sinceIso;
   const now = new Date();
+  const kolkataToday = getKolkataDateString(now);
 
   if (periodType === "weekly") {
-    sinceIso = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-    sinceDate = sinceIso.split("T")[0];
+    const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+    sinceIso = weekAgo.toISOString();
+    sinceDate = getKolkataDateString(weekAgo);
   } else if (periodType === "monthly") {
-    sinceIso = new Date(now.getFullYear(), now.getMonth(), 1).toISOString();
-    sinceDate = sinceIso.split("T")[0];
+    sinceDate = `${kolkataToday.slice(0, 7)}-01`;
+    sinceIso = new Date(`${sinceDate}T00:00:00+05:30`).toISOString();
   } else {
-    // all_time: 1 year lookback
-    sinceIso = new Date(now.getFullYear() - 1, 0, 1).toISOString();
-    sinceDate = sinceIso.split("T")[0];
+    // all_time: full history from start of previous year in IST
+    const prevYear = Number(kolkataToday.slice(0, 4)) - 1;
+    sinceDate = `${prevYear}-01-01`;
+    sinceIso = new Date(`${sinceDate}T00:00:00+05:30`).toISOString();
   }
 
   try {
-    // 1. Fetch score settings (weights)
-    const settings = await getEngagementScoreSettings();
-    const learningWeight = Number(settings?.learning_weight ?? 0.4);
-    const textWeight = Number(settings?.text_weight ?? 0.25);
-    const reactionWeight = Number(settings?.reaction_weight ?? 0.1);
-    const voiceWeight = Number(settings?.voice_weight ?? 0.15);
-    const contribWeight = Number(settings?.contribution_weight ?? 0.1);
-
-    // Benchmarks for 0-100 normalization
-    const bLearning = 80.0;
-    const bText = 120.0;
-    const bReaction = 30.0;
-    const bVoice = 60.0;
-    const bContrib = 40.0;
-
-    // 2. Fetch all members
-    const { data: members, error: mErr } = await supabaseAdmin
-      .from("members")
-      .select("id, discord_id, username");
-    if (mErr) throw mErr;
-
-    // 3. Independent queries for each category (prevents Cartesian join explosion)
-    const [learningRes, dailyStatsRes, contribRes, activeVoiceRes] =
+    const [settings, members, learningRows, dailyStatsRows, contribRows, activeVoiceRes] =
       await Promise.all([
-        supabaseAdmin
-          .from("points_history")
-          .select("member_id, amount")
-          .gte("created_at", sinceIso)
-          .ilike("reason", "%quiz%"),
-        supabaseAdmin
-          .from("engagement_daily_stats")
-          .select("member_id, text_points, reaction_points, voice_points")
-          .gte("stat_date", sinceDate),
-        supabaseAdmin
-          .from("contribution_recognitions")
-          .select("recipient_member_id, points")
-          .gte("created_at", sinceIso)
-          .eq("verified", true),
+        getEngagementScoreSettings(),
+        fetchAllRows(() =>
+          supabaseAdmin.from("members").select("id, discord_id, username"),
+        ),
+        fetchAllRows(() =>
+          supabaseAdmin
+            .from("points_history")
+            .select("member_id, amount")
+            .gte("created_at", sinceIso)
+            .ilike("reason", "%quiz%"),
+        ),
+        fetchAllRows(() =>
+          supabaseAdmin
+            .from("engagement_daily_stats")
+            .select("member_id, text_points, reaction_points, voice_points")
+            .gte("stat_date", sinceDate),
+        ),
+        fetchAllRows(() =>
+          supabaseAdmin
+            .from("contribution_recognitions")
+            .select("recipient_member_id, points")
+            .gte("created_at", sinceIso)
+            .eq("verified", true),
+        ),
         supabaseAdmin
           .from("voice_sessions")
           .select("member_id, joined_at")
           .eq("status", "active"),
       ]);
 
-    const memberMap = new Map();
-    for (const m of members || []) {
-      memberMap.set(m.id, {
-        member_id: m.id,
-        discord_id: m.discord_id,
-        username: m.username,
-        raw_learning: 0,
-        raw_text: 0,
-        raw_reaction: 0,
-        raw_voice: 0,
-        raw_contribution: 0,
-      });
-    }
-
-    for (const l of learningRes.data || []) {
-      const entry = memberMap.get(l.member_id);
-      if (entry) entry.raw_learning += Number(l.amount || 0);
-    }
-
-    for (const d of dailyStatsRes.data || []) {
-      const entry = memberMap.get(d.member_id);
-      if (entry) {
-        entry.raw_text += Number(d.text_points || 0);
-        entry.raw_reaction += Number(d.reaction_points || 0);
-        entry.raw_voice += Number(d.voice_points || 0);
-      }
-    }
-
-    for (const c of contribRes.data || []) {
-      const entry = memberMap.get(c.recipient_member_id);
-      if (entry) entry.raw_contribution += Number(c.points || 0);
-    }
-
-    // Account for ongoing live voice sessions
-    for (const av of activeVoiceRes.data || []) {
-      const entry = memberMap.get(av.member_id);
-      if (entry && av.joined_at) {
-        const liveSec = Math.max(
-          0,
-          Math.floor((Date.now() - new Date(av.joined_at).getTime()) / 1000),
-        );
-        entry.raw_voice += (liveSec / 60) * 0.5;
-      }
-    }
-
-    const rows = [];
-    for (const e of memberMap.values()) {
-      const norm_learning = Math.min(100, (e.raw_learning / bLearning) * 100);
-      const norm_text = Math.min(100, (e.raw_text / bText) * 100);
-      const norm_reaction = Math.min(100, (e.raw_reaction / bReaction) * 100);
-      const norm_voice = Math.min(100, (e.raw_voice / bVoice) * 100);
-      const norm_contribution = Math.min(
-        100,
-        (e.raw_contribution / bContrib) * 100,
-      );
-
-      let activeCategories = 0;
-      if (e.raw_learning > 0) activeCategories++;
-      if (e.raw_text > 0) activeCategories++;
-      if (e.raw_reaction > 0) activeCategories++;
-      if (e.raw_voice > 0) activeCategories++;
-      if (e.raw_contribution > 0) activeCategories++;
-
-      const baseScore =
-        norm_learning * learningWeight +
-        norm_text * textWeight +
-        norm_reaction * reactionWeight +
-        norm_voice * voiceWeight +
-        norm_contribution * contribWeight;
-
-      const synergy = activeCategories >= 4 ? 1.05 : 1.0;
-      const overall = Number((baseScore * synergy).toFixed(2));
-
-      if (overall > 0) {
-        rows.push({
-          member_id: e.member_id,
-          discord_id: e.discord_id,
-          username: e.username,
-          learning_score: Number(norm_learning.toFixed(1)),
-          text_score: Number(norm_text.toFixed(1)),
-          reaction_score: Number(norm_reaction.toFixed(1)),
-          voice_score: Number(norm_voice.toFixed(1)),
-          contribution_score: Number(norm_contribution.toFixed(1)),
-          overall_score: overall,
-        });
-      }
-    }
-
-    rows.sort((a, b) => b.overall_score - a.overall_score);
-    rows.forEach((r, idx) => {
-      r.rank = idx + 1;
+    return computeEngagementRankings({
+      members,
+      learningRows,
+      dailyStatsRows,
+      contribRows,
+      activeVoiceRows: activeVoiceRes.data || [],
+      settings,
+      limit,
     });
-
-    return rows.slice(0, limit);
   } catch (err) {
     logger.error(
       "Error fetching engagement leaderboard via direct aggregation",

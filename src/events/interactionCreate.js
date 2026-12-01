@@ -196,9 +196,10 @@ export async function execute(interaction, client) {
     if (interaction.customId.startsWith("lb_view:")) {
       const period = interaction.customId.replace("lb_view:", "");
       try {
+        await interaction.deferUpdate();
         const embed = await buildOverallLeaderboardEmbed(period);
         const row = buildLeaderboardActionRow(period);
-        await interaction.update({
+        await interaction.editReply({
           embeds: [embed],
           components: [row],
         });

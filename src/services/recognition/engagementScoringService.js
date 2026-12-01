@@ -57,7 +57,7 @@ export function buildLeaderboardActionRow(activePeriod = "weekly") {
       .setEmoji("🏆")
       .setStyle(
         activePeriod === "all_time"
-          ? ButtonStyle.Secondary
+          ? ButtonStyle.Primary
           : ButtonStyle.Secondary,
       ),
   );
