@@ -8,10 +8,7 @@ import { logger } from "../utils/logger.js";
 import { errorEmbed } from "../utils/embeds.js";
 import { handleQuizAnswerInteraction } from "../services/quiz/quizService.js";
 import { recordDailyParticipation } from "../database/queries/members.js";
-import {
-  buildOverallLeaderboardEmbed,
-  buildLeaderboardActionRow,
-} from "../services/recognition/engagementScoringService.js";
+import { buildOverallLeaderboardEmbed } from "../services/recognition/engagementScoringService.js";
 import { handleStickerButtonInteraction } from "../services/stickers/reviewService.js";
 import { handleEmojiButtonInteraction } from "../services/emojis/reviewService.js";
 import {
@@ -194,18 +191,15 @@ export async function execute(interaction, client) {
     }
 
     if (interaction.customId.startsWith("lb_view:")) {
-      const period = interaction.customId.replace("lb_view:", "");
       try {
         await interaction.deferUpdate();
-        const embed = await buildOverallLeaderboardEmbed(period);
-        const row = buildLeaderboardActionRow(period);
+        const embed = await buildOverallLeaderboardEmbed("all_time");
         await interaction.editReply({
           embeds: [embed],
-          components: [row],
+          components: [],
         });
       } catch (err) {
-        logger.error("Error switching leaderboard period view", {
-          period,
+        logger.error("Error updating leaderboard view", {
           error: err.message,
         });
       }

@@ -23,11 +23,13 @@ test("computeEngagementRankings scales learning benchmark dynamically past 80 pt
 
   assert.equal(ranked.length, 2);
   assert.equal(ranked[0].discord_id, "1001");
+  assert.equal(ranked[0].quiz_points, 570);
   assert.equal(ranked[0].learning_score, 100);
   assert.equal(ranked[0].overall_score, 40);
 
   // m2 must NOT be saturated at 100% when m1 has 570 pts
   assert.equal(ranked[1].discord_id, "1002");
+  assert.equal(ranked[1].quiz_points, 80);
   assert.ok(ranked[1].learning_score < 20);
   assert.ok(ranked[1].overall_score < ranked[0].overall_score);
 });

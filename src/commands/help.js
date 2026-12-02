@@ -35,11 +35,7 @@ const COMMAND_GROUPS = [
     commands: [
       {
         name: "/leaderboard",
-        desc: "View the unified HCC community leaderboard (Learning, Discussions, Voice, Reactions, and Contributions).",
-      },
-      {
-        name: "/leaderboard [timeframe]",
-        desc: "Switch directly between Weekly, Monthly, or All-Time standings.",
+        desc: "View the unified HCC all-time community leaderboard (Learning, Discussions, Voice, Reactions, and Contributions).",
       },
       {
         name: "/engagement me",

@@ -65,21 +65,20 @@ export function buildLeaderboardActionRow(activePeriod = "weekly") {
 
 // ─── Unified Overall Community Engagement Leaderboard ─────────────────────────
 
-export async function buildOverallLeaderboardEmbed(periodType = "weekly") {
+export async function buildOverallLeaderboardEmbed(periodType = "all_time") {
   const rows = await fetchEngagementLeaderboard(periodType, 10);
 
-  let periodTitle = "⚡  Weekly Standings (Last 7 Days)";
+  let periodTitle = "🏆  All-Time Community Leaderboard";
   let themeColor = 0x00c853; // HackerRank green
-  let bannerNote = "Resets every Sunday at 9:00 PM IST";
+  let bannerNote = "Live accumulated all-time standings";
 
-  if (periodType === "monthly") {
+  if (periodType === "weekly") {
+    periodTitle = "⚡  Weekly Standings (Last 7 Days)";
+    bannerNote = "Resets every Sunday at 9:00 PM IST";
+  } else if (periodType === "monthly") {
     periodTitle = "📅  Monthly Championship (Current Month)";
     themeColor = 0xf1c40f; // Gold
     bannerNote = "Top 3 earn verified titles at month-end";
-  } else if (periodType === "all_time") {
-    periodTitle = "🏆  All-Time Hall of Fame";
-    themeColor = 0x9b59b6; // Amethyst
-    bannerNote = "Cumulative lifetime community contributions";
   }
 
   const embed = new EmbedBuilder()
@@ -94,7 +93,7 @@ export async function buildOverallLeaderboardEmbed(periodType = "weekly") {
       "https://raw.githubusercontent.com/twitter/twemoji/master/assets/72x72/1f3c6.png",
     )
     .setFooter({
-      text: `HCC AutoEngage • ${bannerNote}  │  Switch views with the buttons below`,
+      text: `HCC AutoEngage • ${bannerNote}`,
     })
     .setTimestamp();
 
@@ -114,8 +113,10 @@ export async function buildOverallLeaderboardEmbed(periodType = "weekly") {
     const scoreBar = modernBar(r.overall_score, 10);
     const badge = RANK_BADGES[r.rank];
 
+    const learnPtsLabel =
+      r.quiz_points !== undefined ? ` (${r.quiz_points} quiz pts)` : "";
     const breakdown = [
-      `🧠 Learn **${Math.round(r.learning_score)}%**`,
+      `🧠 Learn **${Math.round(r.learning_score)}%**${learnPtsLabel}`,
       `💬 Chat **${Math.round(r.text_score)}%**`,
       `🎙️ Voice **${Math.round(r.voice_score)}%**`,
       `❤️ Support **${Math.round(r.reaction_score)}%**`,

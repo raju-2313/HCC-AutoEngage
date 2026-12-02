@@ -511,6 +511,7 @@ export function computeEngagementRankings({
         member_id: e.member_id,
         discord_id: e.discord_id,
         username: e.username,
+        quiz_points: e.raw_learning,
         learning_score: Number(norm_learning.toFixed(1)),
         text_score: Number(norm_text.toFixed(1)),
         reaction_score: Number(norm_reaction.toFixed(1)),
@@ -533,7 +534,7 @@ export function computeEngagementRankings({
 }
 
 export async function fetchEngagementLeaderboard(
-  periodType = "weekly",
+  periodType = "all_time",
   limit = 10,
 ) {
   let sinceDate;
@@ -549,10 +550,9 @@ export async function fetchEngagementLeaderboard(
     sinceDate = `${kolkataToday.slice(0, 7)}-01`;
     sinceIso = new Date(`${sinceDate}T00:00:00+05:30`).toISOString();
   } else {
-    // all_time: full history from start of previous year in IST
-    const prevYear = Number(kolkataToday.slice(0, 4)) - 1;
-    sinceDate = `${prevYear}-01-01`;
-    sinceIso = new Date(`${sinceDate}T00:00:00+05:30`).toISOString();
+    // all_time: include all accumulated historical data
+    sinceDate = "1970-01-01";
+    sinceIso = "1970-01-01T00:00:00.000Z";
   }
 
   try {

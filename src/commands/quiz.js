@@ -141,7 +141,7 @@ export async function execute(interaction) {
                 `${HR}\n\n` +
                 `📌  **What to do next:**\n` +
                 `• Use \`/quiz stats\` to review your past performance\n` +
-                `• Use \`/leaderboard weekly\` to see the current rankings\n` +
+                `• Use \`/leaderboard\` to see the current rankings\n` +
                 `• Use \`/profile\` to check your XP and badges\n\n` +
                 `See you tomorrow! 👋`,
             )
