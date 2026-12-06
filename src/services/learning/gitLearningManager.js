@@ -168,7 +168,7 @@ export function buildMorningAnnouncementPayload(dayNumber) {
         `### 🛠️  **TODAY'S PRACTICAL TASK: ${practicalTask.title}**\n${taskStepsText}\n\n` +
         `> 🎯 **Expected:** ${practicalTask.expected_output}\n\n` +
         `${HR}\n\n` +
-        `⏰ **Quiz Tonight:** 10 questions at **08:30 PM IST** (15s per Q) · **+10 pts / +20 XP** on the leaderboard!`,
+        `⏰ **Quiz Tonight:** 10 questions at **08:30 PM IST** (25s per Q) · **+10 pts / +20 XP** on the leaderboard!`,
     )
     .addFields(
       {
@@ -371,7 +371,7 @@ export function getGitProgrammeQuestionBank(dayNumber) {
     explanation: q.explanation,
     pointsReward: q.points || 10,
     xpReward: q.xp || 20,
-    timeLimitSeconds: quiz.meta.questionTimeSec || 15,
+    timeLimitSeconds: quiz.meta.questionTimeSec || 25,
   }));
 
   return {
@@ -380,7 +380,7 @@ export function getGitProgrammeQuestionBank(dayNumber) {
       topic: topic.title,
       category: "git",
       totalQuestions: formattedQuestions.length,
-      questionTimeSec: 15,
+      questionTimeSec: 25,
       dateLabel: `Day ${dayNumber} of 15: ${topic.title}`,
       startTime: "08:30 PM IST",
       isGitProgramme: true,

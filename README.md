@@ -10,7 +10,7 @@ HCC AutoEngage is a cloud-hosted Discord automation platform designed to drive a
 
 The initial **7-Day Daily Tech Challenge Sprint (Nov 9 – 15)** has concluded and been archived. All 6 development phases are implemented.
 
-The **15-Day Git & GitHub Learning Programme** is built, content-verified, and scheduled for a **Monday, November 30, 2026 at 09:00 AM IST** launch. Morning resource cards, evening 10-question timed quizzes (15s/Q), `/learning` commands, and existing leaderboard sync are all wired up.
+The **15-Day Git & GitHub Learning Programme** is built, content-verified, and scheduled for a **Monday, November 30, 2026 at 09:00 AM IST** launch. Morning resource cards, evening 10-question timed quizzes (25s/Q), `/learning` commands, and existing leaderboard sync are all wired up.
 
 Automated background cron drops are **ACTIVE** (`AUTOMATION_SUSPENDED = false` in `src/services/automation/scheduler.js`). To pause them, flip that flag to `true` and redeploy — `initScheduler()` then registers zero jobs and startup reconciliation is skipped.
 
@@ -59,7 +59,7 @@ Automated background cron drops are **ACTIVE** (`AUTOMATION_SUSPENDED = false` i
 | :---: | :-------------------- | :-------------------------------------------------------------------------------------- | :---------: |
 | **1** | **Foundation**        | Client bootstrap, gateway connection, `/ping`, `/help`, structured logging              | ✅ Complete |
 | **2** | **Data Layer**        | Supabase client singleton, migration schemas, member profiles, logs                     | ✅ Complete |
-| **3** | **Quiz Engine**       | 10-question timed sessions, 15s answer clocks, Discord buttons, ephemeral feedback      | ✅ Complete |
+| **3** | **Quiz Engine**       | 10-question timed sessions, 25s answer clocks, Discord buttons, ephemeral feedback      | ✅ Complete |
 | **4** | **Gamification**      | Points (+10), XP (+20), streak tracking, level calculations, `/profile`, `/leaderboard` | ✅ Complete |
 | **5** | **Automation**        | Cron scheduler (20:30 IST drops), expired quiz auto-close, recovery reconciler          | ✅ Complete |
 | **6** | **Admin Suite**       | `/admin points`, `/admin quiz`, `/admin announce`, `/admin stats`, `/purge`             | ✅ Complete |
@@ -90,7 +90,7 @@ A structured, beginner-friendly learning experience where members study curated 
 
 - **Cadence:** Morning study drop (09:00 AM IST) → daytime self-learning & practical task → evening timed quiz (08:30 PM IST).
 - **Existing Leaderboard Sync:** Every quiz question answered awards **+10 Points / +20 XP** directly to the member's profile in the **same existing leaderboard** used in the Sprint event. No split leaderboards!
-- **150 Curated Questions:** 10 questions/day across 15 days, with **15-second timers** and verified explanations.
+- **150 Curated Questions:** 10 questions/day across 15 days, with **25-second timers**, balanced `A/B/C/D` answer keys, and verified explanations.
 - **Hands-on Practical Tasks:** 15 progressive terminal exercises. Clicking **"Task Done"** awards a **+5 XP** bonus.
 - **Interactive Tracking:** Members self-report status (**🟡 In Progress**, **🟢 Completed**, **❓ Need Help**) and inspect their full 15-day checklist via `/learning progress`.
 
@@ -222,6 +222,26 @@ During live sprint execution, four system challenges were resolved to protect co
 4. **Railway Environment Variable Typos:**
    - _Challenge:_ A malformed channel ID in Railway's dashboard caused `Channel Not Found`.
    - _Resolution:_ Enforced verified constant channel routing in code.
+
+---
+
+## 🏆 How the Unified All-Time Leaderboard Works
+
+`/leaderboard` displays the **Top 10** members on a single live **All-Time Community Leaderboard** accumulating points across both the Phase 1 7-Day Sprint and the 15-Day Git & GitHub Programme.
+
+### 5-Pillar Weighted Scoring (0–100 Scale)
+
+| Pillar | Weight | What Counts |
+| :--- | :---: | :--- |
+| **Learning / Quizzes** | **40%** | Cumulative quiz points (`points_history`), normalized against the top learner (`100%` = `40.0` overall pts) |
+| **Discussions / Chat** | **25%** | Active channel messages (`engagement_daily_stats.text_points`) |
+| **Voice Study** | **15%** | Voice study minutes + live active sessions |
+| **Reactions / Support** | **10%** | Helpful emoji reactions added in community channels |
+| **Contributions / Collab** | **10%** | Verified peer thanks and recognition awards |
+
+- **Synergy Bonus:** Members active in **4+ categories** receive a **1.05×** multiplier on their composite score.
+- **Why Quiz-Only Scorers May Rank Outside Top 10:** Because quizzes account for **40%** of the composite score and `/leaderboard` shows the **Top 10** all-time members, newer participants or members active only in quizzes can rank just below #10 even with strong daily quiz scores.
+- **Personal Stats Anytime:** Members can run `/profile` or `/engagement me` for their exact accumulated points, XP, streak, and category breakdown, or `/learning progress` for their 15-day Git Programme scorecard.
 
 ---
 

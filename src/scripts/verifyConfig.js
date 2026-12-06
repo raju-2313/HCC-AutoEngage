@@ -51,7 +51,11 @@ check(
   "09:00",
 );
 check("QUIZ_POST_TIME=20:30", process.env.QUIZ_POST_TIME || "20:30", "20:30");
-check("QUIZ_QUESTION_TIME=15", process.env.QUIZ_QUESTION_TIME_SECONDS, "15");
+check(
+  "QUIZ_QUESTION_TIME=25",
+  process.env.QUIZ_QUESTION_TIME_SECONDS || "25",
+  "25",
+);
 check("COUNTDOWN=30", process.env.QUIZ_START_COUNTDOWN_SECONDS, "30");
 
 // --- Optional (warn if missing) ---

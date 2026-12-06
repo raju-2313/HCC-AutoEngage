@@ -66,7 +66,7 @@ export const config = {
       10,
     ),
     questionTimeSeconds: parseInt(
-      process.env.QUIZ_QUESTION_TIME_SECONDS || "15",
+      process.env.QUIZ_QUESTION_TIME_SECONDS || "25",
       10,
     ),
     adminRoleName: process.env.ADMIN_ROLE_NAME || "HCC Admin",

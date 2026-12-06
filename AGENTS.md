@@ -100,7 +100,7 @@ All automated background cron jobs run inside `src/services/automation/scheduler
 | Time (IST)           | Job Name                 | Action                                                       | Channel                                |
 | -------------------- | ------------------------ | ------------------------------------------------------------ | -------------------------------------- |
 | **09:00 AM**         | `gitMorningAnnouncement` | Posts Day 1–15 morning concept card + practical task         | `#💬・general` (`1538470672722952303`) |
-| **08:30 PM (20:30)** | `gitEveningQuiz`         | Launches 10-question timed live quiz (30s countdown + 15s/Q) | `#💬・general` (`1538470672722952303`) |
+| **08:30 PM (20:30)** | `gitEveningQuiz`         | Launches 10-question timed live quiz (30s countdown + 25s/Q) | `#💬・general` (`1538470672722952303`) |
 | **11:59 PM (23:59)** | `dailyClose`             | Auto-closes any remaining open quiz                          | Database cleanup                       |
 | **03:00 AM**         | `streakMaintenance`      | Resets inactive streaks (>48 hrs)                            | Database maintenance                   |
 | **Every 5 mins**     | `keepAlive`              | HTTP self-ping & Supabase connection pool keep-alive         | Local port 8080 / DB                   |
@@ -145,7 +145,7 @@ GIT_PROGRAMME_START_DATE=2026-11-30
 GIT_LEARNING_POST_TIME=09:00
 QUIZ_POST_TIME=20:30
 QUIZ_START_COUNTDOWN_SECONDS=30
-QUIZ_QUESTION_TIME_SECONDS=15
+QUIZ_QUESTION_TIME_SECONDS=25
 ```
 
 ---

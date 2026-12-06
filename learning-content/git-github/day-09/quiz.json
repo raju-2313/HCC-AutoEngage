@@ -4,7 +4,7 @@
     "topic": "Branching Fundamentals",
     "category": "git",
     "totalQuestions": 10,
-    "questionTimeSec": 15,
+    "questionTimeSec": 25,
     "difficulty": "intermediate",
     "part": "B"
   },
@@ -13,12 +13,12 @@
       "id": "git-d09-q01",
       "question": "Under the hood, what is a Git branch?",
       "options": {
-        "A": "A completely duplicated copy of all project files in a hidden folder",
-        "B": "A lightweight, movable 41-byte pointer to a specific commit",
-        "C": "A cloud server on GitHub",
-        "D": "A compressed ZIP archive"
+        "A": "A cloud server on GitHub",
+        "B": "A completely duplicated copy of all project files in a hidden folder",
+        "C": "A compressed ZIP archive",
+        "D": "A lightweight, movable 41-byte pointer to a specific commit"
       },
-      "correctAnswer": "B",
+      "correctAnswer": "D",
       "explanation": "In Git, a branch is simply a file containing the 40-character commit hash it currently points to.",
       "difficulty": "beginner",
       "points": 10,
@@ -29,12 +29,12 @@
       "id": "git-d09-q02",
       "question": "Which modern Git command creates a new branch and switches to it in a single step?",
       "options": {
-        "A": "git branch --jump <name>",
-        "B": "git switch -c <name>",
-        "C": "git move -b <name>",
-        "D": "git new <name>"
+        "A": "git move -b <name>",
+        "B": "git new <name>",
+        "C": "git switch -c <name>",
+        "D": "git branch --jump <name>"
       },
-      "correctAnswer": "B",
+      "correctAnswer": "C",
       "explanation": "`git switch -c <name>` (or older `git checkout -b <name>`) creates the branch and immediately moves HEAD to it.",
       "difficulty": "beginner",
       "points": 10,
@@ -46,9 +46,9 @@
       "question": "Which command lists all local branches in your repository?",
       "options": {
         "A": "git branch",
-        "B": "git list branches",
-        "C": "git show --branches",
-        "D": "git branches -l"
+        "B": "git show --branches",
+        "C": "git branches -l",
+        "D": "git list branches"
       },
       "correctAnswer": "A",
       "explanation": "`git branch` lists all local branches, highlighting the currently active branch with an asterisk `*`.",
@@ -77,12 +77,12 @@
       "id": "git-d09-q05",
       "question": "Which of the following is a recommended professional branch naming convention for a new login screen?",
       "options": {
-        "A": "my-branch",
-        "B": "feature/user-login",
+        "A": "test1234",
+        "B": "my-branch",
         "C": "final_branch_v2",
-        "D": "test1234"
+        "D": "feature/user-login"
       },
-      "correctAnswer": "B",
+      "correctAnswer": "D",
       "explanation": "Prefixes like `feature/`, `bugfix/`, `hotfix/`, and `chore/` make branch purposes immediately obvious to team members.",
       "difficulty": "beginner",
       "points": 10,
@@ -93,12 +93,12 @@
       "id": "git-d09-q06",
       "question": "How do you switch back to an existing branch named `main` using modern Git?",
       "options": {
-        "A": "git switch main",
+        "A": "git goto main",
         "B": "git branch main",
-        "C": "git goto main",
+        "C": "git switch main",
         "D": "git move main"
       },
-      "correctAnswer": "A",
+      "correctAnswer": "C",
       "explanation": "`git switch <branch-name>` switches to an existing branch.",
       "difficulty": "beginner",
       "points": 10,
@@ -109,12 +109,12 @@
       "id": "git-d09-q07",
       "question": "What happens to your working directory files when you switch to another branch?",
       "options": {
-        "A": "Nothing — files never change when switching branches",
-        "B": "Git automatically updates, adds, or removes files in your folder to match that branch's latest commit",
+        "A": "Git closes your text editor",
+        "B": "Nothing — files never change when switching branches",
         "C": "All uncommitted files are permanently deleted",
-        "D": "Git closes your text editor"
+        "D": "Git automatically updates, adds, or removes files in your folder to match that branch's latest commit"
       },
-      "correctAnswer": "B",
+      "correctAnswer": "D",
       "explanation": "Git swaps out files in your working directory to accurately reflect the snapshot of the branch you switched to.",
       "difficulty": "beginner",
       "points": 10,
@@ -125,12 +125,12 @@
       "id": "git-d09-q08",
       "question": "What happens if you try to switch branches while having uncommitted changes that conflict with the destination branch?",
       "options": {
-        "A": "Git deletes your changes without warning",
-        "B": "Git aborts the switch and warns you to commit or stash your changes first",
-        "C": "Git crashes your operating system",
-        "D": "Git automatically pushes the changes to GitHub"
+        "A": "Git aborts the switch and warns you to commit or stash your changes first",
+        "B": "Git automatically pushes the changes to GitHub",
+        "C": "Git deletes your changes without warning",
+        "D": "Git crashes your operating system"
       },
-      "correctAnswer": "B",
+      "correctAnswer": "A",
       "explanation": "Git protects your uncommitted work. If a file modified in your working tree differs on the target branch, Git blocks the switch.",
       "difficulty": "intermediate",
       "points": 10,
@@ -142,9 +142,9 @@
       "question": "Which command lists BOTH local branches and remote-tracking branches from GitHub?",
       "options": {
         "A": "git branch -a",
-        "B": "git branch --remote-only",
+        "B": "git branch -all-remotes",
         "C": "git remotes -b",
-        "D": "git branch -all-remotes"
+        "D": "git branch --remote-only"
       },
       "correctAnswer": "A",
       "explanation": "`git branch -a` (all) displays local branches as well as remote-tracking branches (prefixed with `remotes/origin/`).",
@@ -157,12 +157,12 @@
       "id": "git-d09-q10",
       "question": "How do you push a newly created local branch named `feature/login` to GitHub?",
       "options": {
-        "A": "git push -u origin feature/login",
-        "B": "git upload branch feature/login",
-        "C": "git push main",
-        "D": "git sync feature/login"
+        "A": "git push main",
+        "B": "git push -u origin feature/login",
+        "C": "git sync feature/login",
+        "D": "git upload branch feature/login"
       },
-      "correctAnswer": "A",
+      "correctAnswer": "B",
       "explanation": "`git push -u origin <branch-name>` creates the branch on GitHub and sets up upstream tracking.",
       "difficulty": "intermediate",
       "points": 10,

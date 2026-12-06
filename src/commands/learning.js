@@ -213,8 +213,8 @@ export async function execute(interaction) {
           suppressEveryonePing: !pingEveryone,
           questionBankOverride: questionBank,
           customAnnouncementText: pingEveryone
-            ? `📢 **@everyone — The Evening Git & GitHub Quiz (Day ${day}: ${questionBank.meta.topic}) is starting in 30 seconds!**\nGet ready for 10 questions (15s per question) to climb the community leaderboard! ⚡`
-            : `📢 **[Test Mode] Evening Git & GitHub Quiz (Day ${day}: ${questionBank.meta.topic}) is starting in 30 seconds!**\n10 questions (15s per question) — points & XP update existing leaderboard:`,
+            ? `📢 **@everyone — The Evening Git & GitHub Quiz (Day ${day}: ${questionBank.meta.topic}) is starting in 30 seconds!**\nGet ready for 10 questions (25s per question) to climb the community leaderboard! ⚡`
+            : `📢 **[Test Mode] Evening Git & GitHub Quiz (Day ${day}: ${questionBank.meta.topic}) is starting in 30 seconds!**\n10 questions (25s per question) — points & XP update existing leaderboard:`,
         }).catch((sessionErr) => {
           logger.error("Failed to run git quiz session from admin-drop", {
             error: sessionErr.message,

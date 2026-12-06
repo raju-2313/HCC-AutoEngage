@@ -834,8 +834,8 @@ export async function runGitEveningQuizJob(client, options = {}) {
       suppressEveryonePing: options.suppressEveryonePing ?? false,
       questionBankOverride: questionBank,
       customAnnouncementText: options.suppressEveryonePing
-        ? `📢 **[Test Mode] Evening Git & GitHub Quiz (Day ${dayNumber}: ${questionBank.meta.topic}) is starting in 30 seconds!**\n10 questions (15s per question) — points & XP update existing leaderboard:`
-        : `📢 **@everyone — The Evening Git & GitHub Quiz (Day ${dayNumber}: ${questionBank.meta.topic}) is starting in 30 seconds!**\nGet ready for 10 questions (15s per question) to climb the community leaderboard! ⚡`,
+        ? `📢 **[Test Mode] Evening Git & GitHub Quiz (Day ${dayNumber}: ${questionBank.meta.topic}) is starting in 30 seconds!**\n10 questions (25s per question) — points & XP update existing leaderboard:`
+        : `📢 **@everyone — The Evening Git & GitHub Quiz (Day ${dayNumber}: ${questionBank.meta.topic}) is starting in 30 seconds!**\nGet ready for 10 questions (25s per question) to climb the community leaderboard! ⚡`,
     });
 
     if (sessionResult?.success) {

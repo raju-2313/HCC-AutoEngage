@@ -4,7 +4,7 @@
  *
  * Implements:
  *   - Phase 2: Initial announcement with exactly ONE @everyone ping & countdown.
- *   - Phase 3: 10 sequential questions, 15s timer per question, live multi-user button submissions.
+ *   - Phase 3: 10 sequential questions, 25s timer per question, live multi-user button submissions.
  *   - Phase 4: Database state persistence in Supabase & resilient restart recovery.
  *   - Phase 5: Final results, scoring compilation, podium reveal, and leaderboard updates.
  */
@@ -153,13 +153,12 @@ export async function runDailyTimedSession({
 
     const countdownSec =
       customCountdownSeconds ?? config.app.countdownSeconds ?? 30;
-    // Always respect per-question time from env (QUIZ_QUESTION_TIME_SECONDS=15) unless overridden by caller
-    // For git programme sessions, always default to 15s (not config which may default to 20s)
+    // Always respect per-question time from env (QUIZ_QUESTION_TIME_SECONDS=25) unless overridden by caller
     const qTimeSec =
       customQuestionTimeSeconds ??
       (meta.isGitProgramme
-        ? meta.questionTimeSec || 15
-        : (config.app.questionTimeSeconds ?? 15));
+        ? meta.questionTimeSec || 25
+        : (config.app.questionTimeSeconds ?? 25));
 
     logger.info(`Starting daily timed quiz session for ${dateStr}`, {
       topic: meta.topic,

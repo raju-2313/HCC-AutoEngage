@@ -58,9 +58,25 @@ describe("Git & GitHub content packages", () => {
         "every day must ship exactly 10 questions",
       );
       assert.equal(pkg.quiz.meta.day, day);
-      assert.equal(pkg.quiz.meta.questionTimeSec, 15);
+      assert.equal(pkg.quiz.meta.questionTimeSec, 25);
     });
   }
+
+  test("days 8 through 15 have balanced A/B/C/D answer distribution", () => {
+    for (const { day, pkg } of packages) {
+      if (day < 8) continue;
+      const counts = { A: 0, B: 0, C: 0, D: 0 };
+      for (const question of pkg.quiz.questions) {
+        counts[question.correctAnswer]++;
+      }
+      for (const letter of ["A", "B", "C", "D"]) {
+        assert.ok(
+          counts[letter] >= 2,
+          `day ${day} option ${letter} should appear at least twice (got ${counts[letter]})`,
+        );
+      }
+    }
+  });
 
   test("question ids are unique across the whole programme", () => {
     const ids = packages.flatMap(({ pkg }) =>

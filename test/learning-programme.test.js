@@ -77,10 +77,10 @@ describe("getGitProgrammeQuestionBank", () => {
     }
   });
 
-  test("uses the 15 second per-question limit the sprint depends on", () => {
+  test("uses the 25 second per-question limit", () => {
     const bank = getGitProgrammeQuestionBank(8);
     for (const question of bank.questions) {
-      assert.equal(question.timeLimitSeconds, 15);
+      assert.equal(question.timeLimitSeconds, 25);
     }
   });
 });
