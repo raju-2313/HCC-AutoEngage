@@ -231,13 +231,13 @@ During live sprint execution, four system challenges were resolved to protect co
 
 ### 5-Pillar Weighted Scoring (0–100 Scale)
 
-| Pillar | Weight | What Counts |
-| :--- | :---: | :--- |
-| **Learning / Quizzes** | **40%** | Cumulative quiz points (`points_history`), normalized against the top learner (`100%` = `40.0` overall pts) |
-| **Discussions / Chat** | **25%** | Active channel messages (`engagement_daily_stats.text_points`) |
-| **Voice Study** | **15%** | Voice study minutes + live active sessions |
-| **Reactions / Support** | **10%** | Helpful emoji reactions added in community channels |
-| **Contributions / Collab** | **10%** | Verified peer thanks and recognition awards |
+| Pillar                     | Weight  | What Counts                                                                                                 |
+| :------------------------- | :-----: | :---------------------------------------------------------------------------------------------------------- |
+| **Learning / Quizzes**     | **40%** | Cumulative quiz points (`points_history`), normalized against the top learner (`100%` = `40.0` overall pts) |
+| **Discussions / Chat**     | **25%** | Active channel messages (`engagement_daily_stats.text_points`)                                              |
+| **Voice Study**            | **15%** | Voice study minutes + live active sessions                                                                  |
+| **Reactions / Support**    | **10%** | Helpful emoji reactions added in community channels                                                         |
+| **Contributions / Collab** | **10%** | Verified peer thanks and recognition awards                                                                 |
 
 - **Synergy Bonus:** Members active in **4+ categories** receive a **1.05×** multiplier on their composite score.
 - **Why Quiz-Only Scorers May Rank Outside Top 10:** Because quizzes account for **40%** of the composite score and `/leaderboard` shows the **Top 10** all-time members, newer participants or members active only in quizzes can rank just below #10 even with strong daily quiz scores.
