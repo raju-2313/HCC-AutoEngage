@@ -556,37 +556,43 @@ export async function fetchEngagementLeaderboard(
   }
 
   try {
-    const [settings, members, learningRows, dailyStatsRows, contribRows, activeVoiceRes] =
-      await Promise.all([
-        getEngagementScoreSettings(),
-        fetchAllRows(() =>
-          supabaseAdmin.from("members").select("id, discord_id, username"),
-        ),
-        fetchAllRows(() =>
-          supabaseAdmin
-            .from("points_history")
-            .select("member_id, amount")
-            .gte("created_at", sinceIso)
-            .ilike("reason", "%quiz%"),
-        ),
-        fetchAllRows(() =>
-          supabaseAdmin
-            .from("engagement_daily_stats")
-            .select("member_id, text_points, reaction_points, voice_points")
-            .gte("stat_date", sinceDate),
-        ),
-        fetchAllRows(() =>
-          supabaseAdmin
-            .from("contribution_recognitions")
-            .select("recipient_member_id, points")
-            .gte("created_at", sinceIso)
-            .eq("verified", true),
-        ),
+    const [
+      settings,
+      members,
+      learningRows,
+      dailyStatsRows,
+      contribRows,
+      activeVoiceRes,
+    ] = await Promise.all([
+      getEngagementScoreSettings(),
+      fetchAllRows(() =>
+        supabaseAdmin.from("members").select("id, discord_id, username"),
+      ),
+      fetchAllRows(() =>
         supabaseAdmin
-          .from("voice_sessions")
-          .select("member_id, joined_at")
-          .eq("status", "active"),
-      ]);
+          .from("points_history")
+          .select("member_id, amount")
+          .gte("created_at", sinceIso)
+          .ilike("reason", "%quiz%"),
+      ),
+      fetchAllRows(() =>
+        supabaseAdmin
+          .from("engagement_daily_stats")
+          .select("member_id, text_points, reaction_points, voice_points")
+          .gte("stat_date", sinceDate),
+      ),
+      fetchAllRows(() =>
+        supabaseAdmin
+          .from("contribution_recognitions")
+          .select("recipient_member_id, points")
+          .gte("created_at", sinceIso)
+          .eq("verified", true),
+      ),
+      supabaseAdmin
+        .from("voice_sessions")
+        .select("member_id, joined_at")
+        .eq("status", "active"),
+    ]);
 
     return computeEngagementRankings({
       members,
