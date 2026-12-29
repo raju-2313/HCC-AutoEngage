@@ -35,14 +35,17 @@ test("computeEngagementRankings scales learning benchmark dynamically past 80 pt
 });
 
 test("computeEngagementRankings applies 1.05x synergy bonus when 4+ categories are active", () => {
-  const members = [
-    { id: "m1", discord_id: "2001", username: "all_rounder" },
-  ];
+  const members = [{ id: "m1", discord_id: "2001", username: "all_rounder" }];
   const ranked = computeEngagementRankings({
     members,
     learningRows: [{ member_id: "m1", amount: 80 }],
     dailyStatsRows: [
-      { member_id: "m1", text_points: 120, reaction_points: 30, voice_points: 60 },
+      {
+        member_id: "m1",
+        text_points: 120,
+        reaction_points: 30,
+        voice_points: 60,
+      },
     ],
     contribRows: [],
     limit: 10,
